@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一帧漫剧工坊 · YWave Studio Kit — 开源 AI 漫剧批量分镜与多模型制片台</title>
+  <meta name="description" content="零依赖、纯前端直连、支持自定义 Open v1 兼容接口的开源 AI 漫剧批量分镜、图生视频、后期去字幕超分与角色配音工作台。" />
+  <meta name="theme-color" content="#0A0C10" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0C10'/%3E%3Crect x='3' y='3' width='26' height='26' rx='5' fill='none' stroke='%23F59E0B' stroke-width='1.5' stroke-opacity='0.6'/%3E%3Cpath d='M9 11h14v10H9z' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Cpath d='M9 8h2v2H9zm6 0h2v2h-2zm6 0h2v2h-2zM9 22h2v2H9zm6 0h2v2h-2zm6 0h2v2h-2z' fill='%23F59E0B'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ========== 顶部片场主导航栏 ========== -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="brand" aria-label="一帧漫剧工坊">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="20" height="20" fill="none">
+              <rect x="2.5" y="4.5" width="23" height="19" rx="3" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M7.5 4.5v19M20.5 4.5v19M2.5 9.5h5M2.5 14h5M2.5 18.5h5M20.5 9.5h5M20.5 14h5M20.5 18.5h5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.72"/>
+              <polygon points="12.2,10.8 12.2,17.2 17.5,14" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">一帧漫剧工坊 <span class="brand-badge">OPEN</span></div>
+            <div class="brand-sub">YWave Studio Kit · 开源 AI 漫剧批量分镜与多模型制片台</div>
+          </div>
+        </div>
+
+        <div class="endpoint-switcher" title="切换接口线路（支持任意 Open v1 兼容服务）">
+          <label for="endpointSelect" class="sr-only">API 线路</label>
+          <span class="endpoint-dot" id="endpointDot" aria-hidden="true"></span>
+          <select id="endpointSelect" class="endpoint-select">
+            <option value="domestic">国内极速线（YWave）</option>
+            <option value="global">海外免 +86 线（YWave Global）</option>
+            <option value="custom">自定义兼容接口</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <nav class="studio-ext-links" id="studioExtLinks" aria-label="YWave 在线功能直达">
+          <!-- 动态由 app.js 渲染以随线路切换 URL -->
+        </nav>
+
+        <button type="button" class="api-capsule" id="apiCapsuleBtn" aria-haspopup="dialog">
+          <span class="capsule-dot" aria-hidden="true"></span>
+          <span id="apiCapsuleLabel">连接 API Key</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== 主工作区 Tab 导航 ========== -->
+    <div class="subbar">
+      <nav class="workspace-tabs" role="tablist" aria-label="制片工坊工作区">
+        <button type="button" role="tab" class="tab-btn active" data-tab="storyboard" aria-selected="true" id="tabBtn-storyboard">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="6.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3.5" width="6.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="11" width="6.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.5"/></svg>
+          漫剧批量分镜台
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="post" aria-selected="false" id="tabBtn-post">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="M3.5 14.5l4-4 3 3 6-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="14" r="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 6.5h4M3.5 9.5h2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          后期与配音工坊
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="models" aria-selected="false" id="tabBtn-models">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="M10 2.5L17 6.5v7L10 17.5 3 13.5v-7L10 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 6.5L10 10.5l7-4M10 10.5v7" stroke="currentColor" stroke-width="1.3"/></svg>
+          全站模型实时面板
+          <span class="tab-count" id="modelsTabCount">21</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-tab="agent" aria-selected="false" id="tabBtn-agent">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true"><path d="M6.5 6.5L3 10l3.5 3.5M13.5 6.5L17 10l-3.5 3.5M11.2 4.5l-2.4 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Agent 技能接入
+        </button>
+      </nav>
+
+      <div class="subbar-meta">
+        <span class="meta-pill" id="catalogSourceBadge">
+          <span class="dot-amber"></span>2026-12-29 精选预置目录（免 Key 试算）
+        </span>
+        <span class="meta-pill meta-pill-subtle" title="所有通过 API 生成的图片、视频与音频请在 24 小时内下载归档">
+          成片保留 24 小时 · 请及时下载
+        </span>
+      </div>
+    </div>
+
+    <!-- ========== 主内容区 ========== -->
+    <main class="workspace-main">
+      <!-- ==================== TAB 1: 漫剧批量分镜台 ==================== -->
+      <section class="tab-panel active" id="panel-storyboard" role="tabpanel" aria-labelledby="tabBtn-storyboard">
+        <div class="studio-layout">
+          <!-- 左侧参数与资产控制栏 -->
+          <aside class="studio-sidebar" aria-label="制片参数与全局参考图">
+            <div class="side-card">
+              <div class="side-card-head">
+                <h2 class="side-title">剧集与画幅参数</h2>
+                <span class="mono-tag" id="sidebarShotBadge">6 镜</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="projectNameInput">剧集名称</label>
+                <input id="projectNameInput" class="input" type="text" placeholder="例如：霓虹雨夜 · EP01" />
+              </div>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="globalAspectSelect">全局画幅</label>
+                  <select id="globalAspectSelect" class="select">
+                    <option value="9:16">9:16 竖屏漫剧</option>
+                    <option value="16:9">16:9 横屏电影</option>
+                    <option value="3:4">3:4 竖版海报</option>
+                    <option value="1:1">1:1 方形画幅</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="concurrencySelect">并发路数</label>
+                  <select id="concurrencySelect" class="select">
+                    <option value="1">1 路稳健</option>
+                    <option value="2">2 路并行</option>
+                    <option value="3">3 路高速</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-card-head">
+                <h2 class="side-title">默认生成引擎</h2>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="defaultImageModelSelect">默认分镜出图模型</label>
+                <select id="defaultImageModelSelect" class="select"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="defaultImageVariantSelect">出图分辨率 / 规格</label>
+                <select id="defaultImageVariantSelect" class="select"></select>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="field-group">
+                <label class="field-label" for="defaultVideoModelSelect">默认图生视频模型</label>
+                <select id="defaultVideoModelSelect" class="select"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="defaultVideoVariantSelect">视频规格 / 分辨率</label>
+                <select id="defaultVideoVariantSelect" class="select"></select>
+              </div>
+
+              <div class="quick-preset-row" aria-label="常用视频规格速切">
+                <button type="button" class="chip-btn" data-video-preset="flash480">480P 试镜</button>
+                <button type="button" class="chip-btn" data-video-preset="flash720">720P 精修</button>
+                <button type="button" class="chip-btn" data-video-preset="happywan45">HappyWan 45s</button>
+                <button type="button" class="chip-btn" data-video-preset="kling45">kling-4.5</button>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-card-head">
+                <h2 class="side-title">全局角色 / 场景参考图</h2>
+                <span class="mono-tag" id="globalRefCount">0 张</span>
+              </div>
+              <p class="field-hint">上传定妆照或主场景图后，可在每个镜头一键锁入防换脸。</p>
+              <div class="dropzone" id="globalRefDropzone" tabindex="0" role="button" aria-label="上传全局参考图">
+                <input id="globalRefFileInput" type="file" accept="image/*" multiple class="sr-only" />
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M12 16V7m0 0l-3.5 3.5M12 7l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 16.5v1.5a2 2 0 002 2h11a2 2 0 002-2v-1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>点击或拖入参考图（支持多选）</span>
+                <small>直传所选 API /media/upload</small>
+              </div>
+              <div class="ref-gallery" id="globalRefGallery"></div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-card-head">
+                <h2 class="side-title">剧本与工程</h2>
+              </div>
+              <div class="stack-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-block" id="loadSampleNeonBtn">
+                  载入示范：《霓虹雨夜 · 6镜悬疑》
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm btn-block" id="loadSampleXianxiaBtn">
+                  载入示范：《青锋问道 · 4镜仙侠》
+                </button>
+                <button type="button" class="btn btn-outline-amber btn-sm btn-block" id="openPasteModalBtn">
+                  + 批量粘贴分镜文本
+                </button>
+              </div>
+              <div class="divider"></div>
+              <div class="btn-grid-2">
+                <button type="button" class="btn btn-ghost btn-sm" id="exportJsonBtn">导出工程 .json</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="importJsonBtn">导入工程 .json</button>
+                <input id="importJsonInput" type="file" accept="application/json,.json" class="sr-only" />
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm btn-block mt-6" id="exportMarkdownBtn">
+                导出分镜清单 + 下载汇总 .md
+              </button>
+            </div>
+          </aside>
+
+          <!-- 右侧主分镜流 -->
+          <div class="studio-main">
+            <!-- 顶部统计与批量动作条 -->
+            <div class="action-bar">
+              <div class="kpi-strip" aria-live="polite">
+                <div class="kpi-item">
+                  <span class="kpi-label">总镜头</span>
+                  <strong class="kpi-value" id="kpiTotalShots">0</strong>
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-label">已出图</span>
+                  <strong class="kpi-value kpi-emerald" id="kpiImagesDone">0</strong>
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-label">已出视频</span>
+                  <strong class="kpi-value kpi-amber" id="kpiVideosDone">0</strong>
+                </div>
+                <div class="kpi-divider"></div>
+                <div class="kpi-item">
+                  <span class="kpi-label">预估分镜图</span>
+                  <strong class="kpi-value mono" id="kpiEstImgCredits">0.00</strong>
+                </div>
+                <div class="kpi-item">
+                  <span class="kpi-label">预估视频</span>
+                  <strong class="kpi-value mono" id="kpiEstVidCredits">0.00</strong>
+                </div>
+              </div>
+
+              <div class="action-controls">
+                <div class="view-toggle" role="group" aria-label="视图切换">
+                  <button type="button" class="view-btn active" data-view="card" title="分镜卡视图">卡片</button>
+                  <button type="button" class="view-btn" data-view="compact" title="紧凑列表视图">紧凑</button>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="addShotBtn">+ 新增镜头</button>
+                <button type="button" class="btn btn-amber btn-sm" id="batchGenImagesBtn">批量生成未出图分镜</button>
+                <button type="button" class="btn btn-emerald btn-sm" id="batchGenVideosBtn">批量已出图转视频</button>
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="stopQueueBtn" disabled>停止队列</button>
+              </div>
+            </div>
+
+            <!-- 队列执行状态条 -->
+            <div class="queue-banner hidden" id="queueBanner" role="status" aria-live="polite">
+              <div class="queue-banner-info">
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="queueBannerText">队列运行中…</span>
+              </div>
+              <div class="queue-progress-track">
+                <div class="queue-progress-fill" id="queueProgressFill"></div>
+              </div>
+            </div>
+
+            <!-- 分镜卡列表 -->
+            <div class="shot-list" id="shotList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: 后期与配音工坊 ==================== -->
+      <section class="tab-panel" id="panel-post" role="tabpanel" aria-labelledby="tabBtn-post">
+        <div class="post-grid">
+          <!-- 左：去字幕与 4K 超分 -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">视频后期增强与去字幕</h2>
+                <p class="panel-sub">直连 <code>视频去字幕</code>（model-102055135080875001）与 <code>视频优化-增强版</code>（model-102055135080874017）</p>
+              </div>
+              <span class="status-badge badge-stable">高稳主力</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="postShotPicker">直接选用分镜台已生成视频</label>
+              <select id="postShotPicker" class="select">
+                <option value="">-- 选择已出片镜头，或在下方拖入本地 MP4 --</option>
+              </select>
+            </div>
+
+            <div class="dropzone dropzone-lg" id="postVideoDropzone" tabindex="0" role="button" aria-label="上传本地视频">
+              <input id="postVideoFileInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" class="sr-only" />
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.5"/><polygon points="10,9.2 10,14.8 15,12" fill="currentColor"/></svg>
+              <span id="postVideoDropText">拖入本地 MP4 / MOV 视频，或点击选择文件</span>
+              <small>上传直走 POST /media/upload，自动读取视频时长用于估价</small>
+            </div>
+
+            <div class="post-source-preview hidden" id="postSourcePreview">
+              <div class="preview-meta-row">
+                <span class="mono-tag" id="postSourceTag">待处理视频</span>
+                <div class="inline-field">
+                  <label for="postDurationInput">时长(秒)</label>
+                  <input id="postDurationInput" type="number" min="1" max="600" step="1" class="input input-xs mono" value="10" />
+                </div>
+                <button type="button" class="btn btn-ghost btn-xs" id="clearPostVideoBtn">移除</button>
+              </div>
+              <video id="postSourceVideoEl" controls playsinline preload="metadata" class="media-video"></video>
+            </div>
+
+            <div class="post-actions-box">
+              <div class="post-op-card">
+                <div class="post-op-head">
+                  <strong>无痕视频去字幕</strong>
+                  <span class="mono price-tag" id="subRemovePriceLabel">0.027 积分/秒</span>
+                </div>
+                <p class="field-hint">保持原视频分辨率与帧率，自动擦除硬字幕条。</p>
+                <div class="post-op-btns">
+                  <button type="button" class="btn btn-secondary btn-sm" id="quoteSubRemoveBtn">实时估价</button>
+                  <button type="button" class="btn btn-amber btn-sm" id="runSubRemoveBtn">一键无痕去字幕</button>
+                </div>
+              </div>
+
+              <div class="post-op-card">
+                <div class="post-op-head">
+                  <strong>视频画质增强 / 4K 超分</strong>
+                  <span class="mono price-tag" id="enhancePriceLabel">0.217 积分/秒</span>
+                </div>
+                <div class="field-group mt-6">
+                  <label class="field-label" for="enhanceVariantSelect">目标输出清晰度</label>
+                  <select id="enhanceVariantSelect" class="select">
+                    <option value="720p">720P 高清修复</option>
+                    <option value="1080p" selected>1080P 全高清精修</option>
+                    <option value="2k">2K 锐化超分</option>
+                    <option value="4k">4K 影院级超分</option>
+                  </select>
+                </div>
+                <div class="post-op-btns">
+                  <button type="button" class="btn btn-secondary btn-sm" id="quoteEnhanceBtn">实时估价</button>
+                  <button type="button" class="btn btn-emerald btn-sm" id="runEnhanceBtn">启动画质增强</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quote-result-bar hidden" id="postQuoteBar"></div>
+
+            <div class="post-history" id="postHistorySection">
+              <div class="section-mini-head">
+                <h3>后期任务队列与成品预览</h3>
+                <span class="mono-tag" id="postHistoryCount">0 条</span>
+              </div>
+              <div class="history-list" id="postHistoryList"></div>
+            </div>
+          </div>
+
+          <!-- 右：Seed Audio 1.5 角色配音室 -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Seed Audio 1.5 角色配音室</h2>
+                <p class="panel-sub">模型 ID：<code>model-389406036509536256</code> · 按次计费（2.76 积分/次参考价）</p>
+              </div>
+              <span class="status-badge badge-stable" id="voiceCountBadge">24 音色</span>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label class="field-label" for="audioVoiceSelect">角色音色</label>
+                <select id="audioVoiceSelect" class="select"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="audioPresetPromptSelect">快捷情绪预设</label>
+                <select id="audioPresetPromptSelect" class="select">
+                  <option value="">自定义情绪提示词…</option>
+                  <option value="深夜低语，克制紧张，语速略慢，句尾轻微换气停顿">悬疑深夜低语</option>
+                  <option value="沉稳有磁性，娓娓道来，电影旁白质感，无播音腔">电影纪录旁白</option>
+                  <option value="压抑着怒意却冷静克制，吐字清晰有力，节奏干脆">霸总/反派冷压</option>
+                  <option value="清冷飘逸，带有淡淡宿命感，空灵舒缓">仙侠清冷独白</option>
+                  <option value="情绪突然起伏，焦急喘息，自然真人口语感">急促危急对白</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="audioTextInput">配音台词</label>
+              <textarea id="audioTextInput" class="textarea" rows="5" placeholder="输入需要配音的角色台词或旁白文案…">雨下得太大了。如果今晚十二点前我们还没走出旧城站台，这卷胶片里的人，就会变成下一个我们。</textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="audioStyleInput">情绪 / 风格提示词（可选）</label>
+              <input id="audioStyleInput" class="input" type="text" placeholder="例如：压低声音，真实对话感，轻微雨夜环境呼吸停顿" value="深夜低语，克制紧张，语速略慢，句尾轻微换气停顿" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">参考干声 / 音频（可选，支持克隆风格参考）</label>
+              <div class="audio-ref-row">
+                <input id="audioRefFileInput" type="file" accept="audio/*" class="sr-only" />
+                <button type="button" class="btn btn-secondary btn-sm" id="uploadAudioRefBtn">上传参考音频</button>
+                <span class="field-hint-inline" id="audioRefLabel">未附加参考音频</span>
+                <button type="button" class="btn btn-ghost btn-xs hidden" id="clearAudioRefBtn">清除</button>
+              </div>
+            </div>
+
+            <div class="audio-submit-row">
+              <button type="button" class="btn btn-amber" id="runAudioGenBtn">生成角色配音</button>
+              <span class="mono-hint" id="audioPriceHint">预计 ~2.76 积分 / 次（以实时账单为准）</span>
+            </div>
+
+            <div class="post-history">
+              <div class="section-mini-head">
+                <h3>配音成片试听记录</h3>
+                <span class="mono-tag" id="audioHistoryCount">0 条</span>
+              </div>
+              <div class="history-list" id="audioHistoryList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: 全站模型实时面板 ==================== -->
+      <section class="tab-panel" id="panel-models" role="tabpanel" aria-labelledby="tabBtn-models">
+        <div class="models-toolbar">
+          <div class="filter-pills" id="modelCategoryFilters" role="group" aria-label="模型分类筛选">
+            <button type="button" class="filter-pill active" data-category="ALL">全部</button>
+            <button type="button" class="filter-pill" data-category="VIDEO_R2V">视频生成</button>
+            <button type="button" class="filter-pill" data-category="IMAGE">图片生成</button>
+            <button type="button" class="filter-pill" data-category="AUDIO">音频配音</button>
+            <button type="button" class="filter-pill" data-category="VIDEO_ENHANCE">后期增强</button>
+            <button type="button" class="filter-pill" data-category="LLM">文本模型</button>
+          </div>
+          <div class="models-search-row">
+            <input id="modelSearchInput" class="input input-sm" type="search" placeholder="搜索模型名称、厂商或 model-ID…" />
+            <select id="modelSortSelect" class="select select-sm">
+              <option value="default">默认排序</option>
+              <option value="priceAsc">参考单价：低 → 高</option>
+              <option value="durationDesc">最长时长：高 → 低</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshModelsBtn">刷新实时模型库</button>
+          </div>
+        </div>
+
+        <div class="models-notice" id="modelsNoticeBar">
+          当前展示 <strong>2026-12-29 精选高稳主力预置目录</strong>（免 Key 可直接选型与算预算）；连接 API Key 后将实时同步全站 <strong>41 款</strong>最新模型与精确单价。
+        </div>
+
+        <div class="models-grid" id="modelsGrid"></div>
+      </section>
+
+      <!-- ==================== TAB 4: Agent 技能接入 ==================== -->
+      <section class="tab-panel" id="panel-agent" role="tabpanel" aria-labelledby="tabBtn-agent">
+        <div class="agent-hero">
+          <div>
+            <span class="mono-tag amber-tag">MCP + SKILL.md · 零配置即插即用</span>
+            <h2 class="agent-hero-title">把一帧漫剧工坊接入你的 AI 编程 / 制片助手</h2>
+            <p class="agent-hero-sub">支持 Claude Code、Cursor、Windsurf、Codex、Antigravity 与 OpenClaw。接入后可用自然语言直接拆剧本、选最低价模型、批量出图生视频与查余额。</p>
+          </div>
+          <div class="agent-compat-row">
+            <span class="compat-chip">Claude Code</span>
+            <span class="compat-chip">Cursor</span>
+            <span class="compat-chip">Windsurf</span>
+            <span class="compat-chip">Codex</span>
+            <span class="compat-chip">Antigravity</span>
+            <span class="compat-chip">OpenClaw</span>
+          </div>
+        </div>
+
+        <div class="agent-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">1. MCP 服务配置（JSON 一键复制）</h3>
+                <p class="panel-sub">粘贴到客户端 <code>mcp.json</code> / <code>claude_desktop_config.json</code>，自动跟随当前顶栏线路切换。</p>
+              </div>
+              <button type="button" class="btn btn-amber btn-sm" id="copyMcpConfigBtn">复制配置 JSON</button>
+            </div>
+            <pre class="code-block"><code id="mcpConfigCode"></code></pre>
+            <p class="field-hint mt-6">请将 <code>YOUR_YWAVE_API_KEY</code> 替换为你自己的密钥，切勿提交到公开 Git 仓库。</p>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">2. 安装 SKILL.md 漫剧制片技能</h3>
+                <p class="panel-sub">为 AI 助手注入「先图后片、按时长自动比价、防重扣幂等键」标准作业流。</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="copySkillCmdBtn">复制安装命令</button>
+            </div>
+            <pre class="code-block"><code id="skillInstallCode"></code></pre>
+            <div class="skill-highlights">
+              <div class="highlight-item"><span class="dot-emerald"></span>自动查询最新模型状态，跳过维护中产线</div>
+              <div class="highlight-item"><span class="dot-emerald"></span>每镜强制生成确定性 <code>Idempotency-Key</code> 防重复扣分</div>
+              <div class="highlight-item"><span class="dot-emerald"></span>默认先用低成本 1K 分镜图确认构图，再串联生视频</div>
+              <div class="highlight-item"><span class="dot-emerald"></span>批量提交前自动核算总预估积分并等待确认</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card mt-16">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">3. 常用自然语言制片口令示例</h3>
+              <p class="panel-sub">装好 MCP 或 Skill 后，直接把下面任一口令发给你的 AI 助手即可开跑。</p>
+            </div>
+          </div>
+          <div class="prompt-examples-grid" id="agentPromptsGrid"></div>
+        </div>
+
+        <footer class="agent-footer-note">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.4"/><path d="M10 9v4.2M10 6.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>开源工具本身完全免费且可连接任意 Open v1 兼容接口。YWave 线路支持个人免执照按量使用，也支持企业/工作室对公与开票需求（税点自理，详情见 YWave 在线平台客服中心）。</span>
+        </footer>
+      </section>
+    </main>
+
+    <!-- ========== 底部状态栏 ========== -->
+    <footer class="statusbar" role="contentinfo">
+      <div class="status-left">
+        <span class="status-item" id="activeRunsSummary">当前进行中任务：0 条</span>
+        <span class="status-sep">·</span>
+        <span class="status-item mono" id="currentEndpointText">https://yw.ljvideo.cn/api/open/v1</span>
+      </div>
+      <div class="status-right">
+        <button type="button" class="link-btn" id="openQueueLogBtn">任务追踪记录</button>
+        <span class="status-sep">·</span>
+        <a href="https://github.com/yuanweizhang94-crypto/ywave-studio-kit" target="_blank" rel="noopener noreferrer" class="status-link">GitHub 开源仓库 ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========== 弹窗：API Key 与线路管理 ========== -->
+  <div class="modal-backdrop hidden" id="apiModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="apiModalTitle" class="modal-title">连接 API Key 与接口线路</h3>
+          <p class="modal-sub">直连你选择的 Open v1 兼容服务，无任何中间服务器。</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="apiModalBackdrop" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="privacy-box">
+          <strong>本地安全声明：</strong>你的 API Key <strong>仅保存在当前浏览器 <code>localStorage</code></strong> 中，并直接向所选接口发起请求，<strong>不经任何第三方中转</strong>，也不会上传到 GitHub Pages 或统计服务。
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="modalEndpointSelect">选择接口线路</label>
+          <select id="modalEndpointSelect" class="select">
+            <option value="domestic">国内极速线（YWave · yw.ljvideo.cn）</option>
+            <option value="global">海外免 +86 线（YWave Global · studio.imzyw.com）</option>
+            <option value="custom">自定义兼容接口（任意 Open v1 服务）</option>
+          </select>
+        </div>
+
+        <div class="field-group" id="customBaseUrlGroup">
+          <label class="field-label" for="customBaseUrlInput">Base URL（末尾无需加 /）</label>
+          <input id="customBaseUrlInput" class="input mono" type="url" placeholder="https://your-server.example.com/api/open/v1" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="apiKeyInput">API Key（请求头 X-API-Key）</label>
+          <div class="input-with-btn">
+            <input id="apiKeyInput" class="input mono" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴你的 yw_live_... 或兼容密钥" />
+            <button type="button" class="btn btn-secondary btn-sm" id="toggleApiKeyVisBtn">显示</button>
+          </div>
+        </div>
+
+        <div class="balance-card hidden" id="modalBalanceCard">
+          <div class="balance-metric">
+            <span>可用积分余额</span>
+            <strong class="mono amber-text" id="modalBalanceAvail">--</strong>
+          </div>
+          <div class="balance-metric">
+            <span>冻结中积分</span>
+            <strong class="mono" id="modalBalanceFrozen">--</strong>
+          </div>
+          <div class="balance-metric">
+            <span>已同步模型</span>
+            <strong class="mono emerald-text" id="modalModelCount">--</strong>
+          </div>
+        </div>
+
+        <div class="modal-status-msg hidden" id="apiModalMsg"></div>
+      </div>
+      <div class="modal-foot modal-foot-between">
+        <div class="modal-links">
+          <a id="modalGetKeyLink" href="https://yw.ljvideo.cn/developer" target="_blank" rel="noopener noreferrer" class="link-btn-amber">前往获取 Key / 充值 ↗</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearApiKeyBtn">清除本地密钥</button>
+        </div>
+        <div class="modal-primary-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-close-modal="apiModalBackdrop">取消</button>
+          <button type="button" class="btn btn-amber btn-sm" id="saveAndTestKeyBtn">测试连通并保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 弹窗：批量粘贴分镜 ========== -->
+  <div class="modal-backdrop hidden" id="pasteModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pasteModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="pasteModalTitle" class="modal-title">批量粘贴分镜文本</h3>
+          <p class="modal-sub">支持 <code>画面描述 | 运镜提示词 | 时长秒</code>（用竖线分隔），或每行直接一段剧情自动拆分。</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="pasteModalBackdrop" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="pasteStoryboardInput" class="textarea mono" rows="10" placeholder="示例：
+雨夜老街霓虹倒影，穿黑色风衣的女人停在电话亭前 | 缓慢推近至特写，雨滴滑落玻璃 | 6
+玻璃门上突然映出另一个男人的剪影 | 镜头微摇制造压迫感，背景车灯扫过 | 5
+她猛然回头，空荡的长街只剩一盏闪烁路灯 | 快速甩镜后定格呼吸感 | 7"></textarea>
+        <div class="paste-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="pasteReplaceCheckbox" />
+            <span>替换当前全部分镜（不勾选则追加到末尾）</span>
+          </label>
+          <span class="mono-hint" id="pastePreviewCount">将解析出 0 个镜头</span>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="pasteModalBackdrop">取消</button>
+        <button type="button" class="btn btn-amber btn-sm" id="confirmPasteBtn">解析并生成分镜卡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 弹窗：进行中与近期任务追踪 ========== -->
+  <div class="modal-backdrop hidden" id="queueModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="queueModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="queueModalTitle" class="modal-title">任务追踪队列（逐条按 /runs/{id} 轮询）</h3>
+          <p class="modal-sub">仅保存在浏览器本地，刷新页面后仍会自动接续未完成的任务查询。</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="queueModalBackdrop" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="run-log-list" id="runLogList"></div>
+      </div>
+      <div class="modal-foot modal-foot-between">
+        <button type="button" class="btn btn-ghost btn-sm" id="clearFinishedRunsBtn">清理已完成记录</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal="queueModalBackdrop">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 弹窗：图片灯箱放大预览 ========== -->
+  <div class="modal-backdrop hidden lightbox-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-label="关键帧高清预览">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" data-close-modal="lightboxBackdrop" aria-label="关闭预览">✕</button>
+      <img id="lightboxImg" src="" alt="分镜关键帧预览" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- ========== Toast 提示容器 ========== -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

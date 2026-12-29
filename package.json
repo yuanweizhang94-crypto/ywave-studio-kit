@@ -1,0 +1,61 @@
+{
+  "name": "ywave-studio-kit",
+  "version": "1.0.0",
+  "description": "一帧漫剧工坊（YWave Studio Kit）— 零依赖开源 AI 漫剧工作台、批量 CLI、11 工具 MCP Server 与 Agent Skill。支持国内极速线 (yw.ljvideo.cn) 与海外免 +86 线 (studio.imzyw.com) 双站直连及任意 Open v1 兼容端点。",
+  "type": "module",
+  "main": "./src/client.mjs",
+  "exports": {
+    ".": "./src/client.mjs",
+    "./config": "./src/config.mjs",
+    "./batch": "./src/batch.mjs",
+    "./mcp": "./src/mcp-server.mjs"
+  },
+  "bin": {
+    "ywave-studio-mcp": "./bin/ywave-studio-mcp.mjs",
+    "ywave-cli": "./cli/ywave-cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "cli/",
+    "src/",
+    "skills/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/ywave-studio-mcp.mjs",
+    "mcp": "node ./bin/ywave-studio-mcp.mjs",
+    "cli": "node ./cli/ywave-cli.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ai-drama",
+    "ai-video",
+    "comic-drama",
+    "mcp",
+    "mcp-server",
+    "agent-skill",
+    "seedance",
+    "happywan",
+    "pixverse",
+    "kling",
+    "storyboard",
+    "cli",
+    "ywave",
+    "漫剧",
+    "短剧"
+  ],
+  "homepage": "https://yuanweizhang94-crypto.github.io/ywave-studio-kit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuanweizhang94-crypto/ywave-studio-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yuanweizhang94-crypto/ywave-studio-kit/issues"
+  },
+  "license": "MIT"
+}
