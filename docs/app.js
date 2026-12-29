@@ -310,7 +310,7 @@ function cleanModelDisplayName(name) {
 
 function isVolatileModel(model) {
   const txt = `${model?.displayName || ''} ${(model?.tags || []).join(' ')}`;
-  return /随时爆炸|波动|不稳定|volatile/i.test(txt);
+  return /随时爆炸|弹性特惠池|波动|不稳定|volatile/i.test(txt);
 }
 
 function getModelHealthBadge(model) {
@@ -1040,7 +1040,7 @@ function renderHeaderAndMeta() {
     badge.innerHTML = `<span class="dot-emerald"></span>已实时同步 ${state.models.length} 款在线模型`;
   } else {
     badge.className = 'meta-pill';
-    badge.innerHTML = `<span class="dot-amber"></span>2026-12-29 精选预置目录（免 Key 试算）`;
+    badge.innerHTML = `<span class="dot-amber"></span>2026-12-30 精选预置目录（免 Key 试算）`;
   }
 
   $('projectNameInput').value = state.projectName;
@@ -1476,7 +1476,7 @@ function renderModelsPanel() {
     notice.innerHTML = `已实时同步自 <code class="mono">${escapeHtml(getBaseUrl())}/models</code>，共 <strong>${state.models.length}</strong> 款模型（点击「设为默认模型」立即应用到分镜台）。`;
   } else {
     notice.className = 'models-notice';
-    notice.innerHTML = `当前展示 <strong>2026-12-29 精选高稳主力预置目录</strong>（免 Key 可直接选型与算预算）；连接 API Key 后将实时同步全站 <strong>41 款</strong>最新模型与精确单价。`;
+    notice.innerHTML = `当前展示 <strong>2026-12-30 精选主力预置目录</strong>（含 MAGI 2.5 1080P 特惠按次，免 Key 可直接选型与算预算）；连接 API Key 后将实时同步全站最新模型与精确单价。`;
   }
 
   let list = [...state.models];
@@ -2209,7 +2209,10 @@ function bindEvents() {
       const p = btn.dataset.videoPreset;
       let targetModel = 'model-392400771926196214';
       let targetVar = '480P';
-      if (p === 'flash720') {
+      if (p === 'magi25') {
+        targetModel = 'model-396365914364173362';
+        targetVar = '1080P';
+      } else if (p === 'flash720') {
         targetModel = 'model-392400771926196214';
         targetVar = '720P';
       } else if (p === 'happywan45') {

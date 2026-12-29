@@ -102,12 +102,12 @@ export const TOOLS = [
   {
     name: "ywave_generate_video",
     description:
-      "生成 AI 漫剧/短剧视频镜头（默认 Seedance 2.6 Flash 按秒 / 480P / 5s / 9:16）。支持传 ref_image_paths、first_frame_path、last_frame_path、ref_video_paths、ref_audio_paths 本地文件自动上传！wait=true 自动轮询并下载 mp4。",
+      "生成 AI 漫剧/短剧视频镜头（默认 Seedance 2.6 Flash 按秒 / 480P / 5s / 9:16；亦支持 MAGI 2.5 特惠按次 1080P·30秒全参 model-396365914364173362 国内 ¥3.50 / 海外 7 cr，4–30s 首尾帧 + 50图/10视/10音，弹性特惠池；2.6 经济版 model-1797839494588339 ¥4.50 / 2.5 经济版 model-383098755454392198 480P ¥3.50 / 720P ¥4.40 / 2.6 按秒 ¥0.29/s）。支持传 ref_image_paths、first_frame_path、last_frame_path、ref_video_paths、ref_audio_paths 本地文件自动上传！wait=true 自动轮询并下载 mp4。",
     inputSchema: {
       type: "object",
       properties: {
         prompt: { type: "string", description: "运镜、动作、情绪与对白画面提示词。" },
-        model: { type: "string", default: DEFAULTS.videoModel, description: "默认 model-392400771926196214 (Seedance 2.6 Flash 按秒)。" },
+        model: { type: "string", default: DEFAULTS.videoModel, description: "默认 model-392400771926196214 (Seedance 2.6 Flash 按秒)；可选 model-396365914364173362 (MAGI 2.5 1080P 30s Flat)、model-1797839494588339 (2.6 经济版)、model-383098755454392198 (2.5 经济版)。" },
         variant: { type: "string", description: "分辨率变体，如 480P / 720P / 1080P。" },
         resolution: { type: "string", enum: ["480P", "720P", "1080P", "VIDEO_480P", "VIDEO_720P", "VIDEO_1080P"], default: "480P" },
         aspect_ratio: { type: "string", default: "9:16" },

@@ -1,6 +1,6 @@
 /**
  * 一帧漫剧工坊 (YWave Studio Kit) — 预置目录、示范剧本与 Agent 接入配置
- * 快照基准日期：2026-12-29（仅包含真实在售高稳模型，不含任何已下线/已下架产线）
+ * 快照基准日期：2026-12-30（仅包含真实在售模型，不含任何已下线/已下架产线）
  * 连接真实 API Key 后，app.js 会自动调用 GET {base}/models 刷新全站 41 款实时模型与单价。
  */
 
@@ -84,11 +84,31 @@ export const DEFAULT_VOICES = [
 ];
 
 /**
- * 2026-12-29 精选真实在售高稳主力模型预置目录（21 款）
+ * 2026-12-30 精选真实在售主力与特惠模型预置目录（23 款）
  * 严格排除已下线/已下架模型，仅作免 Key 试算与排镜使用。
  */
 export const PRESET_MODELS = [
   // ---------- 视频生成 (VIDEO_R2V) ----------
+  {
+    code: 'model-396365914364173362',
+    displayName: 'MAGI 2.5 特惠按次（1080P·30秒全参）',
+    manufacturer: 'Sand.ai',
+    category: 'VIDEO_R2V',
+    status: 'ACTIVE',
+    tags: ['弹性特惠池', '1080P 30s', '首尾帧', '50图10视10音'],
+    supportsFirstFrame: true,
+    supportsLastFrame: true,
+    supportsReferenceImages: true,
+    maxReferenceImages: 50,
+    supportsReferenceVideos: true,
+    maxReferenceVideos: 10,
+    supportsReferenceAudios: true,
+    maxReferenceAudios: 10,
+    videoSubtitleRemoval: false,
+    variants: [
+      { code: '1080P', displayName: '1080P 按次（国内¥3.50 / 海外7cr）', resolutionTier: 'VIDEO_1080P', billingUnit: 'CALL', creditsPerUnit: 3.50, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: true },
+    ],
+  },
   {
     code: 'model-392400771926196214',
     displayName: 'Seedance 2.6 Flash 按秒',
@@ -148,36 +168,16 @@ export const PRESET_MODELS = [
     maxReferenceAudios: 10,
     videoSubtitleRemoval: false,
     variants: [
-      { code: '720P', displayName: '720P', resolutionTier: 'VIDEO_720P', billingUnit: 'SECOND', creditsPerUnit: 0.33, referenceVideoUnitPrice: 0.33, minDurationSeconds: 10, maxDurationSeconds: 30, defaultVariant: true },
+      { code: '720P', displayName: '720P', resolutionTier: 'VIDEO_720P', billingUnit: 'SECOND', creditsPerUnit: 0.29, referenceVideoUnitPrice: 0.29, minDurationSeconds: 10, maxDurationSeconds: 30, defaultVariant: true },
     ],
   },
   {
     code: 'model-1797839494588339',
-    displayName: 'Seedance 2.6 经济版',
+    displayName: 'Seedance 2.6 经济版按次（满血30秒特惠）',
     manufacturer: 'ByteDance',
     category: 'VIDEO_R2V',
     status: 'ACTIVE',
-    tags: ['16-30s封顶', '30图多参'],
-    supportsFirstFrame: false,
-    supportsLastFrame: false,
-    supportsReferenceImages: true,
-    maxReferenceImages: 30,
-    supportsReferenceVideos: true,
-    maxReferenceVideos: 10,
-    supportsReferenceAudios: true,
-    maxReferenceAudios: 10,
-    videoSubtitleRemoval: false,
-    variants: [
-      { code: '720P', displayName: '720P 按次', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 5.00, minDurationSeconds: 5, maxDurationSeconds: 30, defaultVariant: true },
-    ],
-  },
-  {
-    code: 'model-392326527665961837',
-    displayName: 'Seedance 2.6 标准版',
-    manufacturer: 'ByteDance',
-    category: 'VIDEO_R2V',
-    status: 'ACTIVE',
-    tags: ['旗舰按次', '多角色重场戏'],
+    tags: ['16-30s封顶', '30图多参', '0参考视频'],
     supportsFirstFrame: false,
     supportsLastFrame: false,
     supportsReferenceImages: true,
@@ -188,7 +188,48 @@ export const PRESET_MODELS = [
     maxReferenceAudios: 10,
     videoSubtitleRemoval: false,
     variants: [
-      { code: '720P', displayName: '720P 按次', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 8.20, minDurationSeconds: 10, maxDurationSeconds: 30, defaultVariant: true },
+      { code: '720P', displayName: '720P 按次', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 4.50, minDurationSeconds: 5, maxDurationSeconds: 30, defaultVariant: true },
+    ],
+  },
+  {
+    code: 'model-383098755454392198',
+    displayName: 'Seedance 2.5 经济版按次（满血30秒特惠）',
+    manufacturer: 'ByteDance',
+    category: 'VIDEO_R2V',
+    status: 'ACTIVE',
+    tags: ['16-30s封顶', '30图多参', '0参考视频'],
+    supportsFirstFrame: false,
+    supportsLastFrame: false,
+    supportsReferenceImages: true,
+    maxReferenceImages: 30,
+    supportsReferenceVideos: false,
+    maxReferenceVideos: 0,
+    supportsReferenceAudios: true,
+    maxReferenceAudios: 10,
+    videoSubtitleRemoval: false,
+    variants: [
+      { code: '480P', displayName: '480P 按次', resolutionTier: 'VIDEO_480P', billingUnit: 'CALL', creditsPerUnit: 3.50, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: false },
+      { code: '720P', displayName: '720P 按次', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 4.40, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: true },
+    ],
+  },
+  {
+    code: 'model-392326527665961837',
+    displayName: 'Seedance 2.6 标准版（快速稳定）',
+    manufacturer: 'ByteDance',
+    category: 'VIDEO_R2V',
+    status: 'ACTIVE',
+    tags: ['旗舰按次', '多角色重场戏', '0参考视频'],
+    supportsFirstFrame: false,
+    supportsLastFrame: false,
+    supportsReferenceImages: true,
+    maxReferenceImages: 30,
+    supportsReferenceVideos: false,
+    maxReferenceVideos: 0,
+    supportsReferenceAudios: true,
+    maxReferenceAudios: 10,
+    videoSubtitleRemoval: false,
+    variants: [
+      { code: '720P', displayName: '720P 按次', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 6.20, minDurationSeconds: 10, maxDurationSeconds: 30, defaultVariant: true },
     ],
   },
   {
