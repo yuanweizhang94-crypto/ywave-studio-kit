@@ -4,6 +4,8 @@
 [![Zero Dependencies](https://img.shields.io/badge/依赖-零外部依赖-38bdf8)](#)
 [![MCP Server](https://img.shields.io/badge/MCP-11%20个可执行工具-a855f7)](#三mcp-serverclaude-code--cursor--windsurf--cline--antigravity--openclaw)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b)](./LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yuanweizhang94-crypto-ywave-studio-kit-809b1ce2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yuanweizhang94-crypto-ywave-studio-kit-809b1ce2)
+
 
 面向中文创作者与开发者的 **AI 漫剧 / 短剧全链路开源工具套件**。  
 纯 Node.js ≥ 18 ESM，**零外部 npm 依赖**，开箱即用：集成了 **零依赖 SDK**、**11 工具 MCP Server**、**断点续跑批量 CLI** 以及 **AI 漫剧全链路 Agent Skill**。
