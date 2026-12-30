@@ -3,6 +3,7 @@
 [![Node >= 18](https://img.shields.io/badge/Node-%3E%3D18.0-22c55e)](https://nodejs.org)
 [![Zero Dependencies](https://img.shields.io/badge/依赖-零外部依赖-38bdf8)](#)
 [![MCP Server](https://img.shields.io/badge/MCP-11%20个可执行工具-a855f7)](#三mcp-serverclaude-code--cursor--windsurf--cline--antigravity--openclaw)
+[![npm version](https://img.shields.io/npm/v/ywave-studio-kit)](https://www.npmjs.com/package/ywave-studio-kit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b)](./LICENSE)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yuanweizhang94-crypto-ywave-studio-kit-809b1ce2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yuanweizhang94-crypto-ywave-studio-kit-809b1ce2)
 
@@ -59,10 +60,10 @@ $env:YWAVE_API_KEY="yw_your_key_here"
 
 ```bash
 # 1. 免 Key 查看实时模型目录与近 12 小时健康度（只看稳池）
-npx -y --package=github:yuanweizhang94-crypto/ywave-studio-kit ywave-cli models --stable-only
+npx -y --package=ywave-studio-kit ywave-cli models --stable-only
 
 # 2. 两段式漫剧预算规划（480P 试镜 → 720P 精修）
-npx -y --package=github:yuanweizhang94-crypto/ywave-studio-kit ywave-cli budget --episodes 10 --shots 8 --duration 5 --resolution 720P
+npx -y --package=ywave-studio-kit ywave-cli budget --episodes 10 --shots 8 --duration 5 --resolution 720P
 
 # 3. 预览示例 4 镜《雨夜霓虹侦探》批处理流程（不扣费、不上传）
 node ./cli/ywave-cli.mjs batch ./examples/storyboard.sample.json --out ./renders --dry-run
@@ -102,7 +103,7 @@ node ./cli/ywave-cli.mjs remove-subtitles --video ./s01.mp4 --wait --out ./s01_c
   "mcpServers": {
     "ywave-studio-kit": {
       "command": "npx",
-      "args": ["-y", "github:yuanweizhang94-crypto/ywave-studio-kit"],
+      "args": ["-y", "ywave-studio-kit"],
       "env": {
         "YWAVE_REGION": "cn",
         "YWAVE_API_KEY": "yw_your_key_here"
