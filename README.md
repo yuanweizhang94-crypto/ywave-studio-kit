@@ -17,6 +17,10 @@
 
 ---
 
+
+> **Global Users & Hosted Canvas MCP (Dec 31, 2026)**: For international creators & developers (EN / RU, Card / Apple Pay / 0% USDT `+5%` bonus, zero China phone required), try the browser **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, one-click CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl` export) or connect Claude Code / Cursor / Codex directly to our hosted **16-tool Streamable HTTP MCP Server**: `https://studio.imzyw.com/api/mcp`.
+
+
 ## 功能全景
 
 | 形态 | 适用人群 | 核心能力 |
