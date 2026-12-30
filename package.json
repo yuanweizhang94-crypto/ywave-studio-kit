@@ -1,7 +1,7 @@
 {
   "name": "ywave-studio-kit",
-  "mcpName": "io.github.yuanweizhang94-crypto/ywave-studio-kit",
-  "version": "1.0.0",
+  "mcpName": "com.imzyw.studio/ywave-studio-kit",
+  "version": "1.0.1",
   "description": "一帧漫剧工坊（YWave Studio Kit）— 零依赖开源 AI 漫剧工作台、批量 CLI、11 工具 MCP Server 与 Agent Skill。支持国内极速线 (yw.ljvideo.cn) 与海外免 +86 线 (studio.imzyw.com) 双站直连及任意 Open v1 兼容端点。",
   "type": "module",
   "main": "./src/client.mjs",
