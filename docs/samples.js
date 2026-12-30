@@ -90,6 +90,26 @@ export const DEFAULT_VOICES = [
 export const PRESET_MODELS = [
   // ---------- 视频生成 (VIDEO_R2V) ----------
   {
+    code: 'model-396607063372597160',
+    displayName: 'Seedance 2.6 原生 1080P（30秒 + 10段参考视频）',
+    manufacturer: 'ByteDance',
+    category: 'VIDEO_R2V',
+    status: 'ACTIVE',
+    tags: ['★ 头号王牌', '原生1080P', '30图10视10音', '无首尾帧'],
+    supportsFirstFrame: false,
+    supportsLastFrame: false,
+    supportsReferenceImages: true,
+    maxReferenceImages: 30,
+    supportsReferenceVideos: true,
+    maxReferenceVideos: 10,
+    supportsReferenceAudios: true,
+    maxReferenceAudios: 10,
+    videoSubtitleRemoval: false,
+    variants: [
+      { code: '1080P', displayName: '1080P 按次（国内¥4.30 / 海外8.6cr）', resolutionTier: 'VIDEO_1080P', billingUnit: 'CALL', creditsPerUnit: 4.30, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: true },
+    ],
+  },
+  {
     code: 'model-396365914364173362',
     displayName: 'MAGI 2.5 特惠按次（1080P·30秒全参）',
     manufacturer: 'Sand.ai',

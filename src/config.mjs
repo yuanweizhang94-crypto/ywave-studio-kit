@@ -139,6 +139,13 @@ export const BUDGET_RATES = {
       },
     },
     videos: {
+      "model-396607063372597160": {
+        name: "Seedance 2.6 原生 1080P（30秒 + 10段参考视频）",
+        billingUnit: "CALL",
+        "1080P": 4.3,
+        stable: false,
+        note: "弹性速刷特惠池（12h 成功率 100%，参考耗时 ~15m，30图+10视+10音，不支持首尾帧，失败全额退）",
+      },
       "model-392400771926196214": {
         name: "Seedance 2.6 Flash 按秒",
         billingUnit: "SECOND",
@@ -234,6 +241,13 @@ export const BUDGET_RATES = {
       },
     },
     videos: {
+      "model-396607063372597160": {
+        name: "Seedance 2.6 Native 1080P (30s + 10 Ref Videos)",
+        billingUnit: "CALL",
+        "1080P": 8.6,
+        stable: false,
+        note: "Elastic promo pool (100% 12h rate, ~15m avg, 30 img + 10 vid + 10 aud, no 1st/last frame, 100% auto-refund)",
+      },
       "model-392400771926196214": {
         name: "Seedance 2.6 Flash (Per-Sec)",
         billingUnit: "SECOND",
@@ -322,6 +336,7 @@ export const RECOMMENDED_STABLE_POOLS = {
   videoLong: { id: "model-388373234946412546", label: "HappyWan 按秒（10–45s 长镜头，1080P 稳池）" },
   videoUltraLong: { id: "model-1797423901545409", label: "PixVerse V7（10–60s 超长一镜到底）" },
   videoFirstLast: { id: "model-390902319505469232", label: "Kling 4.5（精准首尾帧运镜）" },
+  videoSeedance26Native1080p: { id: "model-396607063372597160", label: "Seedance 2.6 原生 1080P（30秒 + 10段参考视频，国内 ¥4.30 / 海外 8.6 cr = $1.52 USDT +5%，不支持首尾帧，弹性速刷特惠池）" },
   videoMagi25Promo: { id: "model-396365914364173362", label: "MAGI 2.5 特惠按次（1080P·30秒全参，国内 ¥3.50 / 海外 7 cr，首尾帧 + 50图/10视/10音，弹性特惠池）" },
   audio: { id: "model-389406036509536256", label: "Seed Audio 1.5（角色配音 / 解说旁白）" },
   enhance: { id: "model-102055135080874017", label: "视频优化-增强版（成片 1080P / 2K / 4K 超分精修）" },

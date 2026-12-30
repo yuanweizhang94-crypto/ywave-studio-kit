@@ -102,7 +102,7 @@ export const TOOLS = [
   {
     name: "ywave_generate_video",
     description:
-      "生成 AI 漫剧/短剧视频镜头（默认 Seedance 2.6 Flash 按秒 / 480P / 5s / 9:16；亦支持 MAGI 2.5 特惠按次 1080P·30秒全参 model-396365914364173362 国内 ¥3.50 / 海外 7 cr，4–30s 首尾帧 + 50图/10视/10音，弹性特惠池；2.6 经济版 model-1797839494588339 ¥4.50 / 2.5 经济版 model-383098755454392198 480P ¥3.50 / 720P ¥4.40 / 2.6 按秒 ¥0.29/s）。支持传 ref_image_paths、first_frame_path、last_frame_path、ref_video_paths、ref_audio_paths 本地文件自动上传！wait=true 自动轮询并下载 mp4。",
+      "生成 AI 漫剧/短剧视频镜头（支持头号王牌 Seedance 2.6 原生 1080P model-396607063372597160：4–30s 国内 ¥4.30 / 海外 8.6 cr = $1.52 USDT +5%，30图+10视+10音，不支持首尾帧，弹性速刷特惠池 ~15m，12h 100%，失败全额退；默认 Seedance 2.6 Flash 按秒 / 480P / 5s / 9:16；亦支持 MAGI 2.5 特惠按次 1080P·30秒全参 model-396365914364173362 国内 ¥3.50 / 海外 7 cr，4–30s 首尾帧 + 50图/10视/10音；2.6 720P 按次 model-1797839494588339 ¥4.50 / 2.5 480P ¥3.20 / 720P ¥4.40 / 2.6 按秒 ¥0.29/s）。支持传 ref_image_paths、first_frame_path、last_frame_path、ref_video_paths、ref_audio_paths 本地文件自动上传！wait=true 自动轮询并下载 mp4。",
     inputSchema: {
       type: "object",
       properties: {
