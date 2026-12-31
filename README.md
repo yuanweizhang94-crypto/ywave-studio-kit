@@ -187,6 +187,13 @@ npm test
 
 ---
 
+## 2027 实战教程与公开价目入口
+
+- [2027 AI 漫剧产线终极实测：稳定高速 30 秒一口价（Seedance 2.6 Flash ¥1.90 起）+ 无限画布一键导剪映草稿](https://gpt.imzyw.com/guides/ai-video-stable-fast-30s-flat-rate-infinite-canvas-jianying-2027.html)
+- [YWave AI 视频国内公开价目表与预算算账器（零月卡永不过期 · 支持企业开票）](https://ai.gptyw.pro/video.html)
+- [免费开源剪映 5.x/6.x & DaVinci Resolve 草稿生成 MCP（imzyw/jianying-capcut-draft-mcp）](https://github.com/imzyw/jianying-capcut-draft-mcp)
+- [YWave Global Studio 海外英文/俄语画布与托管 MCP（$5 尝鲜 · 5 链 USDT）](https://studio.imzyw.com/)
+
 ## 协议与致谢
 
 本项目采用 [MIT License](./LICENSE) 开源。  
