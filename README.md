@@ -20,10 +20,13 @@
 
 > **在线工作台入口**：<https://yuanweizhang94-crypto.github.io/ywave-studio-kit/>  
 > 无需安装即可在浏览器体验分镜拆分、两段式算力测算与模型健康度查看。
+>
+> **国内纯净视频官网（2027-01-02 全量单模型一口价直查）**：<https://video.imzyw.com/>  
+> 直达专页：[Seedance 2.6 30秒一口价 ¥4.20](https://video.imzyw.com/models/seedance-2-6-30s) · [HappyWan 45秒 ¥3.90–¥6.30](https://video.imzyw.com/models/happywan-45s) · [可灵 4.5 免月卡](https://video.imzyw.com/models/kling-4-5) · [MAGI 2.5 1080P ¥3.50](https://video.imzyw.com/models/magi-2-5-1080p) · [无限画布与 18 项原生 MCP](https://video.imzyw.com/canvas-mcp)
 
 ---
 
-> **Global Creators & 16-Tool Hosted Canvas MCP (`studio.imzyw.com` · Live Audited Jan 1, 2027)**: For international teams (EN / RU, no +86 phone, `$5` Trial Card/Apple Pay + 0%-fee 5-chain USDT `+5%` bonus, never-expiring credits, business invoices available), use the browser **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, one-click CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl` export) or connect Claude Code / Cursor / Codex directly to our hosted **16-tool Streamable HTTP MCP Server**: `https://studio.imzyw.com/api/mcp`. Full provider audit: **[Seedance 2.6 API Pricing (2027): GenMagic vs PoYo vs fal.ai vs YWave](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)**. Free browser tools (zero login): **[Same-Model Cost Calculator](https://studio.imzyw.com/tools/seedance-cost-calculator)** · **[Global AI Video Tools Hub](https://studio.imzyw.com/tools)** · **[2027 Pricing Benchmark](https://studio.imzyw.com/compare/seedance-2-6-pricing)**.
+> **Global Creators & 16-Tool Hosted Canvas MCP (`studio.imzyw.com` · Live Audited Jan 2, 2027)**: For international teams (EN / RU, no +86 phone, `$5` Trial Card/Apple Pay + 0%-fee 5-chain USDT/USDC `+5%` bonus, never-expiring credits, business invoices available), use the browser **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, one-click CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl` export) or connect Claude Code / Cursor / Codex directly to our hosted **16-tool Streamable HTTP MCP Server**: `https://studio.imzyw.com/api/mcp`. Dedicated global single-model pricing sheets: **[Seedance 2.6 30s Flat ($1.48–$1.75)](https://studio.imzyw.com/models/seedance-2-6-30s-flat-rate)** · **[HappyWan 45s Flat ($1.38–$2.23)](https://studio.imzyw.com/models/happywan-45s-flat-rate)** · **[Kling 4.5 PAYG](https://studio.imzyw.com/models/kling-4-5-pay-as-you-go)** · **[MAGI 2.5 1080P ($1.24)](https://studio.imzyw.com/models/magi-2-5-1080p-flat-rate)**. Free browser tools (zero login): **[Same-Model Cost Calculator](https://studio.imzyw.com/tools/seedance-cost-calculator)** · **[Global AI Video Tools Hub](https://studio.imzyw.com/tools)** · **[2027 Pricing Benchmark](https://studio.imzyw.com/compare/seedance-2-6-pricing)**.
 
 ---
 
