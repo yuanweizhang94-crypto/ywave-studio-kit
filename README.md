@@ -4,6 +4,7 @@
 [![Zero Dependencies](https://img.shields.io/badge/依赖-零外部依赖-38bdf8)](#)
 [![MCP Server](https://img.shields.io/badge/MCP-11%20个可执行工具-a855f7)](#三mcp-serverclaude-code--cursor--windsurf--cline--antigravity--openclaw)
 [![npm version](https://img.shields.io/npm/v/ywave-studio-kit)](https://www.npmjs.com/package/ywave-studio-kit)
+[![Glama MCP Server](https://glama.ai/mcp/servers/yuanweizhang94-crypto/ywave-studio-kit/badges/score.svg)](https://glama.ai/mcp/servers/yuanweizhang94-crypto/ywave-studio-kit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b)](./LICENSE)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yuanweizhang94-crypto-ywave-studio-kit-809b1ce2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yuanweizhang94-crypto-ywave-studio-kit-809b1ce2)
 
@@ -11,16 +12,20 @@
 面向中文创作者与开发者的 **AI 漫剧 / 短剧全链路开源工具套件**。  
 纯 Node.js ≥ 18 ESM，**零外部 npm 依赖**，开箱即用：集成了 **零依赖 SDK**、**11 工具 MCP Server**、**断点续跑批量 CLI** 以及 **AI 漫剧全链路 Agent Skill**。
 
-> **🔥 2026-12-30 18:43 头号王牌预设上线**：**`Seedance 2.6 原生 1080P`（`model-396607063372597160`）** — 4–30 秒一口价 **国内 ¥4.30/条（折合 ¥0.143/秒）** / **海外 8.6 cr（USDT +5% `$1.52` ≈ `$0.051/s` · Card `$1.59`）**，全参支持 **30 图 + 10 段参考视频 + 10 段音频**（不支持首尾帧 · 弹性速刷特惠池 ~15m · 近 12h 成功率 100% · 失败自动全额退），比 720P 无参视按次（¥4.50）画质更高还便宜 ¥0.20！
+> **2027-01-01 实测稳池主力矩阵（不赌波动池 · 12h 成功率 100% · 积分永不过期 · 失败全额自动退）**：
+> - **Seedance 2.6 Pro 30 秒一口价稳池（`model-1797839494588339`）**：720P 满血 30s — 国内 **¥4.20/条（¥0.140/秒）**｜海外 `8.4 Cr`（**`$1.48–$1.75/条`**，`$0.049–$0.058/s`，均耗 `8.9m`）
+> - **Seedance 2.6 Flash 30 秒一口价（`model-392334768842175204`）**：480P/720P — 国内 **¥1.90 / ¥2.80**｜海外 `3.8 / 5.6 Cr`（**`$0.67–$1.17`**，均耗 `4.5m`）；`4–25s` 短镜或需首尾帧/参考视频切 **`Flash 按秒`**（`model-392400771926196214`，`0.22 Cr/s` / `¥0.11/s`，均耗 `3.1m`）更省更快
+> - **HappyWan 45 秒长镜稳池（`model-391156574416556714`）**：480P / 720P / 1080P — 国内 **¥3.90 / ¥5.10 / ¥6.30**｜海外 `7.8 / 10.2 / 12.6 Cr`（**`$1.38–$2.63`**，均耗 `12.3m`）
+> - **15 秒临界选型法则**：`Seedance 2.6 Pro` 单镜 **≥15 秒**切 30s 一口价必省；**≤14 秒**或需参考视频走按秒。
 
 > **在线工作台入口**：<https://yuanweizhang94-crypto.github.io/ywave-studio-kit/>  
 > 无需安装即可在浏览器体验分镜拆分、两段式算力测算与模型健康度查看。
 
 ---
 
+> **Global Creators & 16-Tool Hosted Canvas MCP (`studio.imzyw.com` · Live Audited Jan 1, 2027)**: For international teams (EN / RU, no +86 phone, `$5` Trial Card/Apple Pay + 0%-fee 5-chain USDT `+5%` bonus, never-expiring credits, business invoices available), use the browser **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, one-click CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl` export) or connect Claude Code / Cursor / Codex directly to our hosted **16-tool Streamable HTTP MCP Server**: `https://studio.imzyw.com/api/mcp`. Full provider audit: **[Seedance 2.6 API Pricing (2027): GenMagic vs PoYo vs fal.ai vs YWave](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)**.
 
-> **Global Users & Hosted Canvas MCP (Dec 31, 2026)**: For international creators & developers (EN / RU, Card / Apple Pay / 0% USDT `+5%` bonus, zero China phone required), try the browser **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, one-click CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl` export) or connect Claude Code / Cursor / Codex directly to our hosted **16-tool Streamable HTTP MCP Server**: `https://studio.imzyw.com/api/mcp`.
-
+---
 
 ## 功能全景
 
@@ -50,8 +55,8 @@ export YWAVE_API_KEY="yw_your_key_here"
 $env:YWAVE_API_KEY="yw_your_key_here"
 ```
 
-- **国内极速线（默认）**：前往 <https://yw.ljvideo.cn/developer> 获取 Key。个人创作者免执照按量使用；企业/工作室支持开具发票（税点由客户自理）；失败任务确认后自动退还积分。
-- **海外免 +86 线**：设置 `YWAVE_REGION=global`，前往 <https://studio.imzyw.com/> 获取 Key。
+- **国内极速线（默认）**：前往 <https://yw.ljvideo.cn/developer> 获取 Key。个人创作者免执照按量使用（¥10 起充、无月卡绑定、积分永不过期）；企业/工作室支持开具发票（税点由客户自理）；失败任务确认后自动退还积分。
+- **海外免 +86 线**：设置 `YWAVE_REGION=global`，前往 <https://studio.imzyw.com/> 获取 Key（`$5` 起充，`24 Cr` Card/Apple Pay / `25 Cr` 5 链 USDT `+5%` 赠分，支持企业发票）。
 - **真开源不锁定**：通过 `YWAVE_API_BASE` 可自由指向任意兼容 Open v1 协议的自建或第三方网关。
 
 ---
@@ -113,7 +118,23 @@ node ./cli/ywave-cli.mjs remove-subtitles --video ./s01.mp4 --wait --out ./s01_c
 }
 ```
 
-#### 已注册 11 个 MCP 工具
+如需免安装直接连接海外托管 **16 工具 Streamable HTTP MCP**（共享无限画布与永不过期余额）：
+
+```json
+{
+  "mcpServers": {
+    "ywave-canvas": {
+      "type": "http",
+      "url": "https://studio.imzyw.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer yw_live_YOUR_ACCESS_KEY"
+      }
+    }
+  }
+}
+```
+
+#### 已注册 11 个本地 MCP 工具
 
 | 工具名 | 功能说明 | 免 Key |
 | :--- | :--- | :---: |
@@ -151,16 +172,36 @@ node ./cli/ywave-cli.mjs remove-subtitles --video ./s01.mp4 --wait --out ./s01_c
 
 ---
 
-## 2026-12-30 最新模型预设与实时参考价
+## 2027-01-01 实测稳池主力模型与双线参考价
 
-| 模型名称 | Model ID | 规格 / 参考权限 | 国内 (CN) / 海外 (Global) | 说明 |
+> **口径隔离说明**：国内线（CN，`yw.ljvideo.cn`，人民币计价、¥10 起充）与海外线（Global，`studio.imzyw.com`，积分计价、`$5` 起充，美元区间对应 `$89` 5 链 USDT `+5%` 赠分至 `$5` Card）物理分立。日常商业排期建议锁定稳定主力池；弹性特惠池仅作高光镜头加分项。
+
+| 模型名称 | Model ID | 规格 / 参考权限 | 国内线 CN | 海外线 Global (`studio.imzyw.com`) | 12h 稳度与选型建议 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Seedance 2.6 Pro 30秒一口价（稳定旗舰）** | `model-1797839494588339` | 720P · 5–30s · 30 图 + 10 音 | **¥4.20/条**（¥0.140/s） | **8.4 Cr**（`$1.48–$1.75`，`$0.049–$0.058/s`） | 稳池 100% · `8.9m` · **`≥15s` 切一口价必省** |
+| **Seedance 2.5 30秒一口价（稳快双保险）** | `model-383098755454392198` | 480P / 720P · 4–30s · 30 图 + 10 音 | **¥2.90 / ¥4.10** | **5.8 / 8.2 Cr**（`$1.02–$1.71`） | 稳池 100% · `8.4m` · 480P 低成本试镜 + 720P 热备 |
+| **Seedance 2.6 Flash 30秒一口价（极速主力）** | `model-392334768842175204` | 480P / 720P · 4–30s · 10 图 + 5 音 | **¥1.90 / ¥2.80** | **3.8 / 5.6 Cr**（`$0.67–$1.17`，720P `$0.033/s`） | 稳池 100% · `4.5m` · 高频日更批量主力 |
+| **Seedance 2.6 Flash 按秒（极速·首尾帧）** | `model-392400771926196214` | 480P / 720P · 4–30s · 5 参视 + 首尾帧 | **¥0.09 / ¥0.11/秒** | **0.18 / 0.22 Cr/s**（`$0.032–$0.046/s`） | 稳池 100% · `3.1m` · **`4–25s` 短镜/首尾帧更省更快** |
+| **Seedance 2.6 Pro 按秒（含 10 段参视）** | `model-392314331259042377` | 720P · 10–30s · 30 图 + 10 视 + 10 音 | **¥0.29/秒** | **0.58 Cr/s**（`$0.102–$0.121/s`） | 稳池 100% · `7.1m` · `≤14s` 短镜或参考视频刚需 |
+| **HappyWan 45秒一口价（长镜稳池）** | `model-391156574416556714` | 480P / 720P / 1080P · 5–45s · 50 图 + 10 音 | **¥3.90 / ¥5.10 / ¥6.30** | **7.8 / 10.2 / 12.6 Cr**（`$1.38–$2.63`） | 稳池 100% · `12.3m` · 45 秒一镜到底长叙事 |
+| **分镜生图 `LJ / YW Image 2.6 Fast`** | `model-102055135080873991` | 1K / 2K / 4K 锁脸定妆与分镜首帧 | **¥0.04 / ¥0.06 / ¥0.10** | **0.04 / 0.06 / 0.10 Cr**（`$0.007–$0.021/张`） | 稳池 100% · `0.4m` · 先锁脸再批量出视频 |
+| *MAGI 2.5 特惠按次（1080P · 30秒全参）* | `model-396365914364173362` | *原生 1080P · 4–30s · 首尾帧 + 50 图/10 视/10 音* | *¥3.50/条* | *7.0 Cr（`$1.24–$1.46`）* | *弹性特惠池 · `6.3m` · 供给随上游波段浮动* |
+
+---
+
+## 2027 Provider Cost Benchmark & 15-Second Break-Even Rule (Global · Audited Jan 1, 2027)
+
+For teams deploying on `YWAVE_REGION=global` (`https://studio.imzyw.com/`), here is the **2027-01-01** audited comparison against major overseas metered video APIs (full audit: **[Seedance 2.6 API Pricing 2027](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)** · **[Hashnode Breakdown](https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark)**):
+
+| Provider (30s · 720P) | Seedance 2.6 Flagship / Pro | Seedance 2.6 Flash | 30 × 30s Episode (720P) | Credit Expiry & Key Terms |
 | :--- | :--- | :--- | :--- | :--- |
-| **★ Seedance 2.6 原生 1080P（30秒+10段参视）** | `model-396607063372597160` | 原生 1080P · 4–30s · 30 图 + 10 视 + 10 音（无首尾帧） | **¥4.30/条（¥0.143/s）** / **8.6 cr** (`$1.52` USDT +5% / `$1.59` Card) | 弹性速刷特惠池（12h 100% · ~15m · 失败全额退） |
-| **MAGI 2.5 特惠按次（1080P·30秒全参）** | `model-396365914364173362` | 原生 1080P · 4–30s · 首尾帧 + 50 图/10 视/10 音 | **¥3.50/条** / **7.0 cr** (`$1.24` USDT +5%) | 弹性特惠池（需首尾帧时首选热备，失败全额退） |
-| **Seedance 2.6 经济版按次（满血30秒特惠）** | `model-1797839494588339` | 720P · 5–30s · 30 图+10 音 · 0 参考视频 | **¥4.50/条** / **9.0 cr** | `≥16s` 切按次更省 |
-| **Seedance 2.5 经济版按次（满血30秒特惠）** | `model-383098755454392198` | 480P / 720P · 4–30s · 30 图+10 音 · 0 参考视频 | **¥3.50 / ¥4.40** / **7.0 / 8.8 cr** | 错峰批跑，720P `≥16s` 切按次更省 |
-| **Seedance 2.6 标准版（快速稳定）** | `model-392326527665961837` | 720P · 10–30s · 30 图+10 音 · 0 参考视频 | **¥6.20/条** / **12.4 cr** | 商业优先队列，急单 `≥22s` 更省 |
-| **Seedance 2.6 按秒（支持参考视频）** | `model-392314331259042377` | 720P · 10–30s · 30 图+10 视+10 音 | **¥0.29/秒** / **0.58 cr/s** | `≤15s` 短镜或需参考视频首选 |
+| **GenMagic (`genmagic.co`)** | `$0.246/s` (`$7.38/30s`) | `$0.099/s` (`$2.97/30s`) | `$221.40` | Metered PAYG · Fast interactive queue |
+| **PoYo (`poyo.ai`)** | `$0.253/s` (`$7.59/30s`) | `$0.102/s` (`$3.06/30s`) | `$227.70` | Metered prepaid · Fast interactive queue |
+| **WaveSpeedAI / fal.ai** | `$0.342–$0.505/s` (`$10.26–$15.15/30s`) | `$0.072–$0.203/s` (`$2.16–$6.09/30s`) | `$307.80–$454.50` | **fal.ai prepaid credits expire after 365 days** · Low-latency US cloud SLA |
+| **YWave Global Studio (`studio.imzyw.com`)** | **`$1.48–$1.75`** (`8.4 Cr` flat · `$0.049–$0.058/s`) | **`$0.99–$1.17`** (`5.6 Cr` flat · `$0.033–$0.039/s`, 480P `$0.67–$0.79`) | **`$44.50–$52.50`** Pro Flat (`$29.67` Flash Flat) | **`$5` Trial (`24 Cr` Card / `25 Cr` 5-chain USDT `+5%`) · Never expires · 100% auto-refund · Business invoices · 16-Tool Hosted MCP (`/api/mcp`)** |
+
+- **15-Second Break-Even Rule**: On YWave Global, `Seedance 2.6 Pro` breaks even internally at `8.4 / 0.58 = 14.48s` (`≥15s` → 30s Flat always wins; `≤14s` or reference videos → Per-Sec); against GenMagic/PoYo, flat-rate already saves past **`6–7s`**. For `Seedance 2.6 Flash`, `4–25s` shorts run cheaper and faster on `Flash Per-Sec` (`0.22 Cr/s`, `3.1m` avg), switching to `Flash Flat` at `26–30s`.
+- **Objective Latency Boundary**: YWave flat-rate pools use asynchronous batch queues (**`3–12m` avg**) and are **not suited for `<60s` real-time synchronous apps or US data-residency requirements** — for sub-minute sync UX or US cloud SLA, pick **`fal.ai`** or official cloud APIs.
 
 ---
 
@@ -172,7 +213,7 @@ node ./cli/ywave-cli.mjs remove-subtitles --video ./s01.mp4 --wait --out ./s01_c
 - **国内极速线 · 短剧片场**：<https://yw.ljvideo.cn/drama>
 - **国内极速线 · 无限画布**：<https://yw.ljvideo.cn/workflows>
 - **国内极速线 · 模型广场与健康度**：<https://yw.ljvideo.cn/models>
-- **海外免 +86 线 · YWave Studio**：<https://studio.imzyw.com/>
+- **海外免 +86 线 · YWave Global Studio**：<https://studio.imzyw.com/>
 
 ---
 
@@ -187,12 +228,14 @@ npm test
 
 ---
 
-## 2027 实战教程与公开价目入口
+## 2027 实战教程与权威基准入口
 
+- [2027 海外视频 API 竞品价差与 15 秒临界法则实测（GenMagic vs PoYo vs fal.ai vs YWave Global Studio）](https://gpt.imzyw.com/guides/seedance-2-6-api-pricing-2027-genmagic-poyo-fal-ai-vs-ywave.html)
+- [Hashnode Engineering Article: Cutting 30-Second Seedance 2.6 API Bills by 80% & The 15-Second Break-Even Rule](https://ywaveai.hashnode.dev/cutting-30-second-seedance-2-6-api-bills-by-80-the-15-second-break-even-rule-2027-provider-benchmark)
 - [2027 AI 漫剧产线终极实测：稳定高速 30 秒一口价（Seedance 2.6 Flash ¥1.90 起）+ 无限画布一键导剪映草稿](https://gpt.imzyw.com/guides/ai-video-stable-fast-30s-flat-rate-infinite-canvas-jianying-2027.html)
 - [YWave AI 视频国内公开价目表与预算算账器（零月卡永不过期 · 支持企业开票）](https://ai.gptyw.pro/video.html)
 - [免费开源剪映 5.x/6.x & DaVinci Resolve 草稿生成 MCP（imzyw/jianying-capcut-draft-mcp）](https://github.com/imzyw/jianying-capcut-draft-mcp)
-- [YWave Global Studio 海外英文/俄语画布与托管 MCP（$5 尝鲜 · 5 链 USDT）](https://studio.imzyw.com/)
+- [YWave Global Studio 海外英文/俄语画布与 16 工具托管 MCP（$5 尝鲜 · 5 链 USDT `+5%`）](https://studio.imzyw.com/)
 
 ## 协议与致谢
 
