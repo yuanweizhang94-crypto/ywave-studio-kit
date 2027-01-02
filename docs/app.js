@@ -1005,11 +1005,11 @@ function renderHeaderAndMeta() {
   // 顶部外链随国内 / 海外线切换
   const links = ep.links;
   const extItems = [
-    { label: '获取 API Key', url: links.apiKey, primary: true },
-    { label: '短剧片场', url: links.drama },
-    { label: '无限画布', url: links.workflows },
+    { label: 'API 文档', url: links.apiKey, primary: true },
+    { label: '深度复刻', url: links.drama },
+    { label: '画布教程', url: links.workflows },
     { label: '模型广场', url: links.models },
-    { label: '视频下载', url: links.download },
+    { label: '比价总表', url: links.download },
   ];
   $('studioExtLinks').innerHTML = extItems
     .map(
@@ -1040,7 +1040,7 @@ function renderHeaderAndMeta() {
     badge.innerHTML = `<span class="dot-emerald"></span>已实时同步 ${state.models.length} 款在线模型`;
   } else {
     badge.className = 'meta-pill';
-    badge.innerHTML = `<span class="dot-amber"></span>2026-12-30 精选预置目录（免 Key 试算）`;
+    badge.innerHTML = `<span class="dot-amber"></span>2027-01-02 精选预置目录（1 积分 = ¥1.00 · 免 Key 试算）`;
   }
 
   $('projectNameInput').value = state.projectName;
@@ -1476,7 +1476,7 @@ function renderModelsPanel() {
     notice.innerHTML = `已实时同步自 <code class="mono">${escapeHtml(getBaseUrl())}/models</code>，共 <strong>${state.models.length}</strong> 款模型（点击「设为默认模型」立即应用到分镜台）。`;
   } else {
     notice.className = 'models-notice';
-    notice.innerHTML = `当前展示 <strong>2026-12-30 精选主力预置目录</strong>（含 MAGI 2.5 1080P 特惠按次，免 Key 可直接选型与算预算）；连接 API Key 后将实时同步全站最新模型与精确单价。`;
+    notice.innerHTML = `当前展示 <strong>2027-01-02 国内实测主力目录（1 积分 = ¥1.00 人民币）</strong>（含 Seedance 2.6 30s ¥4.20、2.6 Flash ¥1.90/¥2.80、HappyWan 45s ¥3.90 起、MAGI 2.5 1080P ¥3.50）；连接 API Key 后将实时同步全站最新模型与精确单价。`;
   }
 
   let list = [...state.models];

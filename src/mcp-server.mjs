@@ -15,7 +15,7 @@ export const TOOLS = [
   {
     name: "ywave_check_balance",
     description:
-      "查询 YWave 账户实时余额与可用积分（Check live account credit balance）。需要配置 YWAVE_API_KEY；未配置时返回领取指引（国内 yw.ljvideo.cn/developer，海外 studio.imzyw.com）。",
+      "查询 YWave 账户实时余额与可用积分（Check live account credit balance，国内线 1 积分 = ¥1.00 人民币）。需要配置 YWAVE_API_KEY；未配置时返回领取指引（国内 yw.ljvideo.cn/api-docs，海外 studio.imzyw.com）。",
     inputSchema: {
       type: "object",
       properties: {
@@ -79,12 +79,12 @@ export const TOOLS = [
   {
     name: "ywave_generate_image",
     description:
-      "生成漫剧角色定妆图或分镜关键帧（默认 LJ image2.6 fast / 1K / 9:16）。支持传 ref_image_paths 本地路径自动上传锁脸；wait=true 时自动轮询并下载到本地。",
+      "生成漫剧角色定妆图或分镜关键帧（默认 YW Image 2.6 Fast / 1K / 9:16）。支持传 ref_image_paths 本地路径自动上传锁脸；wait=true 时自动轮询并下载到本地。",
     inputSchema: {
       type: "object",
       properties: {
         prompt: { type: "string", description: "画面提示词（建议包含构图、光影、角色特征与画风）。" },
-        model: { type: "string", default: DEFAULTS.imageModel, description: "默认 model-102055135080873991 (LJ image2.6 fast)。" },
+        model: { type: "string", default: DEFAULTS.imageModel, description: "默认 model-102055135080873991 (YW Image 2.6 Fast)。" },
         variant: { type: "string", description: "变体代码，如 DEFAULT / IMAGE_2K / IMAGE_4K。" },
         resolution: { type: "string", enum: ["1K", "2K", "4K", "IMAGE_1K", "IMAGE_2K", "IMAGE_4K"], default: "1K" },
         aspect_ratio: { type: "string", default: "9:16", description: "画面比例，如 9:16、16:9、1:1。" },
@@ -102,7 +102,7 @@ export const TOOLS = [
   {
     name: "ywave_generate_video",
     description:
-      "生成 AI 漫剧/短剧视频镜头（支持头号王牌 Seedance 2.6 原生 1080P model-396607063372597160：4–30s 国内 ¥4.30 / 海外 8.6 cr = $1.52 USDT +5%，30图+10视+10音，不支持首尾帧，弹性速刷特惠池 ~15m，12h 100%，失败全额退；默认 Seedance 2.6 Flash 按秒 / 480P / 5s / 9:16；亦支持 MAGI 2.5 特惠按次 1080P·30秒全参 model-396365914364173362 国内 ¥3.50 / 海外 7 cr，4–30s 首尾帧 + 50图/10视/10音；2.6 720P 按次 model-1797839494588339 ¥4.50 / 2.5 480P ¥3.20 / 720P ¥4.40 / 2.6 按秒 ¥0.29/s）。支持传 ref_image_paths、first_frame_path、last_frame_path、ref_video_paths、ref_audio_paths 本地文件自动上传！wait=true 自动轮询并下载 mp4。",
+      "生成 AI 漫剧/短剧视频镜头（国内线 1 积分 = ¥1.00：Seedance 2.6 30s 720P model-1797839494588339 ¥4.20 · 2.6 Flash 30s model-392334768842175204 ¥1.90/¥2.80 · HappyWan 45s model-391156574416556714 ¥3.90/¥5.10/¥6.30 · Seedance 2.5 30s model-383098755454392198 ¥3.00/¥4.10 · MAGI 2.5 1080P model-396365914364173362 ¥3.50 · 可灵 4.5 model-390902319505469232 ¥0.16/¥0.47/s · Seedance 2.0 Fast 15s model-380964836437125373 ¥1.10；默认 Seedance 2.6 Flash 按秒 / 480P / 5s / 9:16）。支持传 ref_image_paths、first_frame_path、last_frame_path、ref_video_paths、ref_audio_paths 本地文件自动上传！wait=true 自动轮询并下载 mp4。",
     inputSchema: {
       type: "object",
       properties: {

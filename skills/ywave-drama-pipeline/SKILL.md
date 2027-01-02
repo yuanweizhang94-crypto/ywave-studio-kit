@@ -12,13 +12,14 @@ description: 一帧漫剧工坊（YWave Studio Kit）AI 漫剧/短剧全链路�
 - **默认线路**：国内极速线 `https://yw.ljvideo.cn/api/open/v1`（`YWAVE_REGION=cn`）。
 - **海外免 +86 线**：`YWAVE_REGION=global` → `https://studio.imzyw.com/api/open/v1`。
 - **自定义兼容端点**：设置 `YWAVE_API_BASE` 即可对接任何兼容 Open v1 的网关（开源不锁定）。
-- **获取 API Key**：
-  - 国内开发者控制台：<https://yw.ljvideo.cn/developer>（个人免执照按量使用；企业/工作室支持开票，税点自理）
+- **获取 API Key & 实时价目（国内 `1 积分 = ¥1.00 人民币`）**：
+  - 国内 Open v1 API 文档：<https://yw.ljvideo.cn/api-docs>（个人免执照按量使用；企业/工作室支持开票，税点自理）
   - 海外免 +86 控制台：<https://studio.imzyw.com/>
 - **可视化联动入口**（不适合纯命令行微调时推荐）：
-  - 短剧片场：<https://yw.ljvideo.cn/drama>
-  - 无限画布：<https://yw.ljvideo.cn/workflows>
   - 实时模型广场与健康度：<https://yw.ljvideo.cn/models>
+  - 深度复刻中心：<https://yw.ljvideo.cn/deep-replication>
+  - 无限画布实战工作流教程：<https://yw.ljvideo.cn/help/canvas-workflow>
+  - 国内全网比价与 1 积分 = ¥1.00 换算总表：<https://video.imzyw.com/yw-models>
 
 ---
 
@@ -29,12 +30,12 @@ description: 一帧漫剧工坊（YWave Studio Kit）AI 漫剧/短剧全链路�
 2. 调用 `ywave_list_models`（推荐 `exclude_volatile: true`, `min_success_rate: 90`）：
    - 核验近 12 小时健康度（`successRate`、`avgDurationSec`）。
    - **批量任务优先稳池模型**（不要把特惠波动池作为唯一依赖）：
-     - 分镜图首选：`model-102055135080873991`（LJ image2.6 fast）
+     - 分镜图首选：`model-102055135080873991`（YW Image 2.6 Fast）
      - 主角定妆高精图：`model-1796815661017002`（香蕉 3 / Nano Banana 3）
-     - 视频试镜与主力：`model-392400771926196214`（Seedance 2.6 Flash 按秒，480P ¥0.10 / 720P ¥0.12）
+     - 视频试镜与主力：`model-392400771926196214`（Seedance 2.6 Flash 按秒，480P ¥0.09 / 720P ¥0.11）与 `model-392334768842175204`（Seedance 2.6 Flash 30s 按次 480P ¥1.90 / 720P ¥2.80）
      - 1080P 全参弹性特惠：`model-396365914364173362`（MAGI 2.5 特惠按次 1080P·30秒全参：国内 ¥3.50 / 海外 7 cr，4–30s，支持首尾帧 + 50 图/10 视/10 音；弹性特惠池高峰可能临时维护、失败全额退，需搭配稳池热备）
-     - 满血 30s 按次 / 按秒：`model-1797839494588339`（2.6 经济版 ¥4.50 / 9 cr，0 参考视频）、`model-383098755454392198`（2.5 经济版 480P ¥3.50 / 720P ¥4.40，0 参考视频）、`model-392326527665961837`（2.6 标准版 ¥6.20 / 12.4 cr）、`model-392314331259042377`（2.6 按秒 ¥0.29/s / 0.58 cr/s，≥16s 切经济版、≥22s 切标准版）
-     - 10–45s 长镜头稳池：`model-388373234946412546`（HappyWan 按秒）
+     - 满血 30s 按次 / 按秒：`model-1797839494588339`（2.6 30s 旗舰稳池 ¥4.20 / 8.4 cr，0 参考视频）、`model-383098755454392198`（2.5 30s 按次 480P ¥3.00 / 720P ¥4.10，0 参考视频）、`model-392314331259042377`（2.6 按秒 ¥0.29/s / 0.58 cr/s，≥15s 切 30s 按次稳省）、`model-380964836437125373`（Seedance 2.0 Fast 15s 按次 ¥1.10）
+     - 10–45s 长镜头稳池：`model-391156574416556714`（HappyWan 45s 按次 480P ¥3.90 / 720P ¥5.10 / 1080P ¥6.30）与 `model-388373234946412546`（HappyWan 按秒）
      - 10–60s 超长一镜到底：`model-1797423901545409`（PixVerse V7）
      - 精准首尾帧：`model-390902319505469232`（Kling 4.5）
      - 配音旁白：`model-389406036509536256`（Seed Audio 1.5）

@@ -21,8 +21,10 @@
 > **在线工作台入口**：<https://yuanweizhang94-crypto.github.io/ywave-studio-kit/>  
 > 无需安装即可在浏览器体验分镜拆分、两段式算力测算与模型健康度查看。
 >
-> **国内纯净视频官网（2027-01-02 全量单模型一口价直查）**：<https://video.imzyw.com/>  
-> 直达专页：[Seedance 2.6 30秒一口价 ¥4.20](https://video.imzyw.com/models/seedance-2-6-30s) · [HappyWan 45秒 ¥3.90–¥6.30](https://video.imzyw.com/models/happywan-45s) · [可灵 4.5 免月卡](https://video.imzyw.com/models/kling-4-5) · [MAGI 2.5 1080P ¥3.50](https://video.imzyw.com/models/magi-2-5-1080p) · [无限画布与 18 项原生 MCP](https://video.imzyw.com/canvas-mcp)
+> **国内纯净视频官网 & 全网比价换算总表（2027-01-02 · `1 积分 = ¥1.00 人民币`）**：<https://video.imzyw.com/> ｜ [国内全网比价与 1 积分 = ¥1.00 换算总表 (`/yw-models`)](https://video.imzyw.com/yw-models)  
+> **国内已开放公开直连工作台 `YWave`（`yw.ljvideo.cn`）**：[实时模型广场 (`/models`)](https://yw.ljvideo.cn/models) · [深度复刻中心 (`/deep-replication`)](https://yw.ljvideo.cn/deep-replication) · [Open v1 API 文档 (`/api-docs`)](https://yw.ljvideo.cn/api-docs) · [无限画布工作流教程 (`/help/canvas-workflow`)](https://yw.ljvideo.cn/help/canvas-workflow) · [无限画布与 18 项原生 MCP](https://video.imzyw.com/canvas-mcp)
+>
+> **国内 7 款核心主力模型直达（2027-01-02 实测 · `1 积分 = ¥1.00`）**：[Seedance 2.6 30s ¥4.20](https://yw.ljvideo.cn/models/model-1797839494588339) · [Seedance 2.6 Flash 30s ¥1.90/¥2.80](https://yw.ljvideo.cn/models/model-392334768842175204) · [HappyWan 45s ¥3.90/¥5.10/¥6.30](https://yw.ljvideo.cn/models/model-391156574416556714) · [Seedance 2.5 30s ¥3.00/¥4.10](https://yw.ljvideo.cn/models/model-383098755454392198) · [MAGI 2.5 1080P ¥3.50](https://yw.ljvideo.cn/models/model-396365914364173362) · [可灵 4.5 ¥0.16/¥0.47/s](https://yw.ljvideo.cn/models/model-390902319505469232) · [Seedance 2.0 Fast 15s ¥1.10](https://yw.ljvideo.cn/models/model-380964836437125373)
 
 ---
 
@@ -61,7 +63,7 @@ export YWAVE_API_KEY="yw_your_key_here"
 $env:YWAVE_API_KEY="yw_your_key_here"
 ```
 
-- **国内极速线（默认）**：前往 YWave 国内纯净视频官网 <https://video.imzyw.com/>（开发者与无限画布入口见 <https://video.imzyw.com/canvas-mcp>）获取 Key。个人创作者免执照按量使用（¥10 起充、无月卡绑定、积分永不过期）；企业/工作室支持开具发票（税点由客户自理）；失败任务确认后 100% 自动退还积分。
+- **国内极速线（默认）**：前往 YWave 国内工作台公开模型广场 <https://yw.ljvideo.cn/models> 与 Open v1 接口文档 <https://yw.ljvideo.cn/api-docs>（全网比价与 `1 积分 = ¥1.00` 换算总表见 <https://video.imzyw.com/yw-models>）获取 Key。个人创作者免执照按量使用（¥10 起充、无月卡绑定、积分永不过期）；企业/工作室支持开具发票（税点由客户自理）；失败任务确认后 100% 自动退还积分。
 - **海外免 `+86` 线**：设置 `YWAVE_REGION=global`，前往 <https://studio.imzyw.com/> 获取 Key（**Start from `$5`：`24 Cr` Card/Apple Pay 或 `25 Cr` 10 链直充 USDT/USDC `+5%` 赠分**，积分永不过期、失败 100% 自动退分、无需 `+86` 手机号、支持企业发票）。
 - **真开源不锁定**：通过 `YWAVE_API_BASE` 可自由指向任意兼容 Open v1 协议的自建或第三方网关。
 
@@ -171,27 +173,29 @@ node ./cli/ywave-cli.mjs remove-subtitles --video ./s01.mp4 --wait --out ./s01_c
 
 | 环境变量 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `YWAVE_REGION` | `cn` | `cn`（国内极速线，详见 `https://video.imzyw.com/canvas-mcp`）｜ `global`（海外免 `+86` 线 `https://studio.imzyw.com/api/open/v1`） |
+| `YWAVE_REGION` | `cn` | `cn`（国内极速线，接口文档见 `https://yw.ljvideo.cn/api-docs`，模型广场见 `https://yw.ljvideo.cn/models`）｜ `global`（海外免 `+86` 线 `https://studio.imzyw.com/api/open/v1`） |
 | `YWAVE_API_BASE` | 按 `YWAVE_REGION` 自动匹配 | 可填入任意兼容 Open v1 协议的接口地址 |
 | `YWAVE_API_KEY` | 空 | 未设置时调用需鉴权接口会优雅返回中文领取与配置指引，不会崩溃 |
 | `YWAVE_AUTH_MODE` | `x-api-key` | 可选 `bearer`，适配部分兼容网关的 `Authorization: Bearer` 鉴权 |
 
 ---
 
-## 2027-01-01 实测稳池主力模型与双线参考价
+## 国内已开放直连工作台 `YWave (yw.ljvideo.cn/models)` · `1 积分 = ¥1.00 人民币` 核价表（2027-01-02 实测）
 
-> **口径隔离说明**：国内线（CN，`video.imzyw.com`，人民币计价、¥10 起充）与海外线（Global，`studio.imzyw.com`，积分计价，Start from `$5`：`24 Cr` Card/Apple Pay 或 `25 Cr` 10 链直充 USDT/USDC `+5%` 赠分，美元区间对应 `$89` 10 链 USDT/USDC `+5%` 至 `$5` Card）物理分立。日常商业排期建议锁定稳定主力池；弹性特惠池仅作高光镜头加分项。
+> **口径隔离说明**：国内线（CN，`yw.ljvideo.cn/models` & `video.imzyw.com/yw-models`，**`1 积分 = ¥1.00 人民币`**、¥10 起充永不过期、失败全额自动退、支持企业开票税点自理）与海外线（Global，`studio.imzyw.com`，积分计价，Start from `$5`：`24 Cr` Card/Apple Pay 或 `25 Cr` 10 链直充 USDT/USDC `+5%` 赠分）物理分立。日常商业排期建议锁定稳定主力池；弹性特惠池仅作高光镜头加分项。
 
-| 模型名称 | Model ID | 规格 / 参考权限 | 国内线 CN | 海外线 Global (`studio.imzyw.com`) | 12h 稳度与选型建议 |
+| 模型名称（点击直达国内公开页） | Model ID | 规格 / 参考权限 | 国内线 CN（`1 积分 = ¥1.00`） | 海外线 Global (`studio.imzyw.com`) | 稳度与选型建议 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Seedance 2.6 Pro 30秒一口价（稳定旗舰）** | `model-1797839494588339` | 720P · 5–30s · 30 图 + 10 音 | **¥4.20/条**（¥0.140/s） | **8.4 Cr**（`$1.48–$1.75`，`$0.049–$0.058/s`） | 稳池 100% · `8.9m` · **`≥15s` 切一口价必省** |
-| **Seedance 2.5 30秒一口价（稳快双保险）** | `model-383098755454392198` | 480P / 720P · 4–30s · 30 图 + 10 音 | **¥2.90 / ¥4.10** | **5.8 / 8.2 Cr**（`$1.02–$1.71`） | 稳池 100% · `8.4m` · 480P 低成本试镜 + 720P 热备 |
-| **Seedance 2.6 Flash 30秒一口价（极速主力）** | `model-392334768842175204` | 480P / 720P · 4–30s · 10 图 + 5 音 | **¥1.90 / ¥2.80** | **3.8 / 5.6 Cr**（`$0.67–$1.17`，720P `$0.033/s`） | 稳池 100% · `4.5m` · 高频日更批量主力 |
+| **[Seedance 2.6 Pro 30秒一口价（稳定旗舰）](https://yw.ljvideo.cn/models/model-1797839494588339)** | `model-1797839494588339` | 720P · 5–30s · 30 图 + 10 音 | **¥4.20/条**（4.20 积分） | **8.4 Cr**（`$1.48–$1.75`，`$0.049–$0.058/s`） | 稳池 100% · `8.9m` · **`≥15s` 切一口价必省** |
+| **[Seedance 2.6 Flash 30秒一口价（极速主力）](https://yw.ljvideo.cn/models/model-392334768842175204)** | `model-392334768842175204` | 480P / 720P · 4–30s · 10 图 + 5 音 | **¥1.90 / ¥2.80**（1.90 / 2.80 积分） | **3.8 / 5.6 Cr**（`$0.67–$1.17`，720P `$0.033/s`） | 稳池 100% · `4.5m` · 高频日更批量主力 |
+| **[HappyWan 45秒一口价（长镜稳池）](https://yw.ljvideo.cn/models/model-391156574416556714)** | `model-391156574416556714` | 480P / 720P / 1080P · 5–45s · 50 图 + 10 音 | **¥3.90 / ¥5.10 / ¥6.30** | **7.8 / 10.2 / 12.6 Cr**（`$1.38–$2.63`） | 稳池 100% · `12.3m` · 45 秒一镜到底长叙事 |
+| **[Seedance 2.5 30秒一口价（稳快双保险）](https://yw.ljvideo.cn/models/model-383098755454392198)** | `model-383098755454392198` | 480P / 720P · 4–30s · 30 图 + 10 音 | **¥3.00 / ¥4.10**（3.00 / 4.10 积分） | **5.8 / 8.2 Cr**（`$1.02–$1.71`） | 稳池 100% · `8.4m` · 480P 低成本试镜 + 720P 热备 |
+| **[可灵 Kling 4.5（480P / 1080P 稳池）](https://yw.ljvideo.cn/models/model-390902319505469232)** | `model-390902319505469232` | 480P / 1080P · 4–45s · 首尾帧 + 9 图 | **¥0.16 / ¥0.47/秒** | **0.232 / 0.6815 Cr/s**（`$0.041–$0.142/s`） | 稳池 100% · 免月卡按秒直出精准首尾帧 |
+| **[Seedance 2.0 Fast 15秒一口价（短镜省钱）](https://yw.ljvideo.cn/models/model-380964836437125373)** | `model-380964836437125373` | 720P · 4–15s · 9 图 + 3 音 | **¥1.10/条**（1.10 积分） | **2.2 Cr**（`$0.39–$0.46`） | 稳池 100% · `5.4m` · 15 秒内极速试镜 |
 | **Seedance 2.6 Flash 按秒（极速·首尾帧）** | `model-392400771926196214` | 480P / 720P · 4–30s · 5 参视 + 首尾帧 | **¥0.09 / ¥0.11/秒** | **0.18 / 0.22 Cr/s**（`$0.032–$0.046/s`） | 稳池 100% · `3.1m` · **`4–25s` 短镜/首尾帧更省更快** |
 | **Seedance 2.6 Pro 按秒（含 10 段参视）** | `model-392314331259042377` | 720P · 10–30s · 30 图 + 10 视 + 10 音 | **¥0.29/秒** | **0.58 Cr/s**（`$0.102–$0.121/s`） | 稳池 100% · `7.1m` · `≤14s` 短镜或参考视频刚需 |
-| **HappyWan 45秒一口价（长镜稳池）** | `model-391156574416556714` | 480P / 720P / 1080P · 5–45s · 50 图 + 10 音 | **¥3.90 / ¥5.10 / ¥6.30** | **7.8 / 10.2 / 12.6 Cr**（`$1.38–$2.63`） | 稳池 100% · `12.3m` · 45 秒一镜到底长叙事 |
 | **分镜生图 `YW Image 2.6 Fast`** | `model-102055135080873991` | 1K / 2K / 4K 锁脸定妆与分镜首帧 | **¥0.04 / ¥0.06 / ¥0.10** | **0.04 / 0.06 / 0.10 Cr**（`$0.007–$0.021/张`） | 稳池 100% · `0.4m` · 先锁脸再批量出视频 |
-| *MAGI 2.5 特惠按次（1080P · 30秒全参）* | `model-396365914364173362` | *原生 1080P · 4–30s · 首尾帧 + 50 图/10 视/10 音* | *¥3.50/条* | *7.0 Cr（`$1.24–$1.46`）* | *弹性特惠池 · `6.3m` · 供给随上游波段浮动* |
+| *[MAGI 2.5 特惠按次（1080P · 30秒全参）](https://yw.ljvideo.cn/models/model-396365914364173362)* | `model-396365914364173362` | *原生 1080P · 4–30s · 首尾帧 + 50 图/10 视/10 音* | *¥3.50/条（3.50 积分）* | *7.0 Cr（`$1.24–$1.46`）* | *弹性特惠池 · `6.3m` · 供给随上游波段浮动* |
 
 ---
 
@@ -218,9 +222,13 @@ For teams deploying on `YWAVE_REGION=global` (`https://studio.imzyw.com/`), here
 - **海外免 `+86` 线 · 21 节点无限画布 + 9 套制片模板（含 `char_4view_to_drama` 与 `deep_replica_pipeline`）**：<https://studio.imzyw.com/canvas>
 - **海外免 `+86` 线 · 创意应用与深度复刻中心（13 个一键应用 `0.08 Cr` 起 · 2 步深度复刻 `0.30 Cr` · 0 积分本地过人脸）**：<https://studio.imzyw.com/apps>
 - **海外免 `+86` 线 · YWave Global Studio 主站（Start from `$5` · 10 链直充 USDT/USDC `+5%`）**：<https://studio.imzyw.com/>
-- **国内极速线 · YWave 纯净视频官网与一口价直查**：<https://video.imzyw.com/>
+- **国内极速线 · YWave 实时模型广场（`1 积分 = ¥1.00`）**：<https://yw.ljvideo.cn/models>
+- **国内极速线 · 深度复刻中心**：<https://yw.ljvideo.cn/deep-replication>
+- **国内极速线 · Open v1 API 开发文档**：<https://yw.ljvideo.cn/api-docs>
+- **国内极速线 · 无限画布实战工作流教程**：<https://yw.ljvideo.cn/help/canvas-workflow>
+- **国内极速线 · 全网比价与 `1 积分 = ¥1.00` 换算总表**：<https://video.imzyw.com/yw-models>
 - **国内极速线 · 无限画布与 18 项原生 MCP 入口**：<https://video.imzyw.com/canvas-mcp>
-- **国内极速线 · 全网 12 家 AI 视频平台透明比价台**：<https://video.imzyw.com/compare>
+- **国内极速线 · 全网 AI 视频平台透明比价台**：<https://video.imzyw.com/compare>
 
 ---
 

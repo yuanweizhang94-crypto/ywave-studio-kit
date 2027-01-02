@@ -1,7 +1,7 @@
 /**
  * 一帧漫剧工坊 (YWave Studio Kit) — 预置目录、示范剧本与 Agent 接入配置
- * 快照基准日期：2026-12-30（仅包含真实在售模型，不含任何已下线/已下架产线）
- * 连接真实 API Key 后，app.js 会自动调用 GET {base}/models 刷新全站 41 款实时模型与单价。
+ * 快照基准日期：2027-01-02（国内线 1 积分 = ¥1.00 人民币，仅包含真实在售稳池与特惠主力模型）
+ * 连接真实 API Key 后，app.js 会自动调用 GET {base}/models 刷新全站实时模型与单价。
  */
 
 export const ENDPOINTS = {
@@ -10,11 +10,11 @@ export const ENDPOINTS = {
     label: '国内极速线（YWave）',
     baseUrl: 'https://yw.ljvideo.cn/api/open/v1',
     links: {
-      apiKey: 'https://yw.ljvideo.cn/developer',
-      drama: 'https://yw.ljvideo.cn/drama',
-      workflows: 'https://yw.ljvideo.cn/workflows',
+      apiKey: 'https://yw.ljvideo.cn/api-docs',
+      drama: 'https://yw.ljvideo.cn/deep-replication',
+      workflows: 'https://yw.ljvideo.cn/help/canvas-workflow',
       models: 'https://yw.ljvideo.cn/models',
-      download: 'https://yw.ljvideo.cn/video-download',
+      download: 'https://video.imzyw.com/yw-models',
     },
   },
   global: {
@@ -22,11 +22,11 @@ export const ENDPOINTS = {
     label: '海外免 +86 线（YWave Global）',
     baseUrl: 'https://studio.imzyw.com/api/open/v1',
     links: {
-      apiKey: 'https://studio.imzyw.com/',
-      drama: 'https://studio.imzyw.com/',
-      workflows: 'https://studio.imzyw.com/',
+      apiKey: 'https://studio.imzyw.com/api',
+      drama: 'https://studio.imzyw.com/apps',
+      workflows: 'https://studio.imzyw.com/canvas',
       models: 'https://studio.imzyw.com/',
-      download: 'https://studio.imzyw.com/',
+      download: 'https://studio.imzyw.com/tools/seedance-cost-calculator',
     },
   },
   custom: {
@@ -34,17 +34,17 @@ export const ENDPOINTS = {
     label: '自定义兼容接口',
     baseUrl: '',
     links: {
-      apiKey: 'https://yw.ljvideo.cn/developer',
-      drama: 'https://yw.ljvideo.cn/drama',
-      workflows: 'https://yw.ljvideo.cn/workflows',
+      apiKey: 'https://yw.ljvideo.cn/api-docs',
+      drama: 'https://yw.ljvideo.cn/deep-replication',
+      workflows: 'https://yw.ljvideo.cn/help/canvas-workflow',
       models: 'https://yw.ljvideo.cn/models',
-      download: 'https://yw.ljvideo.cn/video-download',
+      download: 'https://video.imzyw.com/yw-models',
     },
   },
 };
 
 export const DEFAULT_MODEL_IDS = {
-  image: 'model-102055135080873991',       // LJ image2.6 fast
+  image: 'model-102055135080873991',       // YW Image 2.6 Fast
   imageVariant: 'DEFAULT',                 // IMAGE_1K
   video: 'model-392400771926196214',       // Seedance 2.6 Flash 按秒
   videoVariant: '480P',                    // 480P 试镜默认（可一键切 720P 精修）
@@ -84,31 +84,11 @@ export const DEFAULT_VOICES = [
 ];
 
 /**
- * 2026-12-30 精选真实在售主力与特惠模型预置目录（23 款）
+ * 2027-01-02 精选真实在售主力与特惠模型预置目录（1 积分 = ¥1.00 人民币）
  * 严格排除已下线/已下架模型，仅作免 Key 试算与排镜使用。
  */
 export const PRESET_MODELS = [
   // ---------- 视频生成 (VIDEO_R2V) ----------
-  {
-    code: 'model-396607063372597160',
-    displayName: 'Seedance 2.6 原生 1080P（30秒 + 10段参考视频）',
-    manufacturer: 'ByteDance',
-    category: 'VIDEO_R2V',
-    status: 'ACTIVE',
-    tags: ['★ 头号王牌', '原生1080P', '30图10视10音', '无首尾帧'],
-    supportsFirstFrame: false,
-    supportsLastFrame: false,
-    supportsReferenceImages: true,
-    maxReferenceImages: 30,
-    supportsReferenceVideos: true,
-    maxReferenceVideos: 10,
-    supportsReferenceAudios: true,
-    maxReferenceAudios: 10,
-    videoSubtitleRemoval: false,
-    variants: [
-      { code: '1080P', displayName: '1080P 按次（国内¥4.30 / 海外8.6cr）', resolutionTier: 'VIDEO_1080P', billingUnit: 'CALL', creditsPerUnit: 4.30, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: true },
-    ],
-  },
   {
     code: 'model-396365914364173362',
     displayName: 'MAGI 2.5 特惠按次（1080P·30秒全参）',
@@ -167,8 +147,8 @@ export const PRESET_MODELS = [
     maxReferenceAudios: 5,
     videoSubtitleRemoval: false,
     variants: [
-      { code: '480P', displayName: '480P 按次', resolutionTier: 'VIDEO_480P', billingUnit: 'CALL', creditsPerUnit: 1.90, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: false },
-      { code: '720P', displayName: '720P 按次', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 3.00, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: true },
+      { code: '480P', displayName: '480P 按次（¥1.90）', resolutionTier: 'VIDEO_480P', billingUnit: 'CALL', creditsPerUnit: 1.90, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: false },
+      { code: '720P', displayName: '720P 按次（¥2.80）', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 2.80, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: true },
     ],
   },
   {
@@ -193,11 +173,11 @@ export const PRESET_MODELS = [
   },
   {
     code: 'model-1797839494588339',
-    displayName: 'Seedance 2.6 经济版按次（满血30秒特惠）',
+    displayName: 'Seedance 2.6 30秒按次（稳定旗舰主力）',
     manufacturer: 'ByteDance',
     category: 'VIDEO_R2V',
     status: 'ACTIVE',
-    tags: ['16-30s封顶', '30图多参', '0参考视频'],
+    tags: ['★ 旗舰稳池', '15-30s封顶', '30图多参'],
     supportsFirstFrame: false,
     supportsLastFrame: false,
     supportsReferenceImages: true,
@@ -208,16 +188,16 @@ export const PRESET_MODELS = [
     maxReferenceAudios: 10,
     videoSubtitleRemoval: false,
     variants: [
-      { code: '720P', displayName: '720P 按次', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 4.50, minDurationSeconds: 5, maxDurationSeconds: 30, defaultVariant: true },
+      { code: '720P', displayName: '720P 按次（¥4.20）', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 4.20, minDurationSeconds: 5, maxDurationSeconds: 30, defaultVariant: true },
     ],
   },
   {
     code: 'model-383098755454392198',
-    displayName: 'Seedance 2.5 经济版按次（满血30秒特惠）',
+    displayName: 'Seedance 2.5 30秒按次（稳快高性价比）',
     manufacturer: 'ByteDance',
     category: 'VIDEO_R2V',
     status: 'ACTIVE',
-    tags: ['16-30s封顶', '30图多参', '0参考视频'],
+    tags: ['15-30s封顶', '30图多参', '0参考视频'],
     supportsFirstFrame: false,
     supportsLastFrame: false,
     supportsReferenceImages: true,
@@ -228,8 +208,8 @@ export const PRESET_MODELS = [
     maxReferenceAudios: 10,
     videoSubtitleRemoval: false,
     variants: [
-      { code: '480P', displayName: '480P 按次', resolutionTier: 'VIDEO_480P', billingUnit: 'CALL', creditsPerUnit: 3.50, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: false },
-      { code: '720P', displayName: '720P 按次', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 4.40, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: true },
+      { code: '480P', displayName: '480P 按次（¥3.00）', resolutionTier: 'VIDEO_480P', billingUnit: 'CALL', creditsPerUnit: 3.00, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: false },
+      { code: '720P', displayName: '720P 按次（¥4.10）', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 4.10, minDurationSeconds: 4, maxDurationSeconds: 30, defaultVariant: true },
     ],
   },
   {
@@ -276,7 +256,7 @@ export const PRESET_MODELS = [
   },
   {
     code: 'model-391156574416556714',
-    displayName: 'happywan按次（无参考视频）',
+    displayName: 'HappyWan 45秒按次（长镜稳池）',
     manufacturer: 'Alibaba / Wan',
     category: 'VIDEO_R2V',
     status: 'ACTIVE',
@@ -291,8 +271,9 @@ export const PRESET_MODELS = [
     maxReferenceAudios: 10,
     videoSubtitleRemoval: false,
     variants: [
-      { code: '480P', displayName: '480P 按次', resolutionTier: 'VIDEO_480P', billingUnit: 'CALL', creditsPerUnit: 4.025, minDurationSeconds: 5, maxDurationSeconds: 45, defaultVariant: true },
-      { code: '720P', displayName: '720P 按次', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 7.475, minDurationSeconds: 5, maxDurationSeconds: 45, defaultVariant: false },
+      { code: '480P', displayName: '480P 按次（¥3.90）', resolutionTier: 'VIDEO_480P', billingUnit: 'CALL', creditsPerUnit: 3.90, minDurationSeconds: 5, maxDurationSeconds: 45, defaultVariant: true },
+      { code: '720P', displayName: '720P 按次（¥5.10）', resolutionTier: 'VIDEO_720P', billingUnit: 'CALL', creditsPerUnit: 5.10, minDurationSeconds: 5, maxDurationSeconds: 45, defaultVariant: false },
+      { code: '1080P', displayName: '1080P 按次（¥6.30）', resolutionTier: 'VIDEO_1080P', billingUnit: 'CALL', creditsPerUnit: 6.30, minDurationSeconds: 5, maxDurationSeconds: 45, defaultVariant: false },
     ],
   },
   {
@@ -405,7 +386,7 @@ export const PRESET_MODELS = [
   // ---------- 图片生成 (IMAGE) ----------
   {
     code: 'model-102055135080873991',
-    displayName: 'LJ image2.6 fast',
+    displayName: 'YW Image 2.6 Fast',
     manufacturer: 'OpenAI',
     category: 'IMAGE',
     status: 'ACTIVE',
@@ -427,7 +408,7 @@ export const PRESET_MODELS = [
   },
   {
     code: 'model-102055135080873998',
-    displayName: 'LJ image2.6 pro',
+    displayName: 'YW Image 2.6 Pro',
     manufacturer: 'OpenAI',
     category: 'IMAGE',
     status: 'ACTIVE',
@@ -449,7 +430,7 @@ export const PRESET_MODELS = [
   },
   {
     code: 'model-1793885493943591',
-    displayName: 'LJ image2.6',
+    displayName: 'YW Image 2.6',
     manufacturer: 'OpenAI',
     category: 'IMAGE',
     status: 'ACTIVE',
@@ -704,7 +685,7 @@ export const AGENT_PROMPTS = [
   {
     tag: '先图后片防翻车',
     title: '批量出分镜关键帧，等我确认后再转视频',
-    text: '请用 LJ image2.6 fast（1K）按我发给你的 6 段剧本逐镜生成 9:16 分镜关键帧，携带确定性 Idempotency-Key，把图片链接和本地保存路径列出来，等我点头后再转 Seedance 2.6 Flash 视频。',
+    text: '请用 YW Image 2.6 Fast（1K）按我发给你的 6 段剧本逐镜生成 9:16 分镜关键帧，携带确定性 Idempotency-Key，把图片链接和本地保存路径列出来，等我点头后再转 Seedance 2.6 Flash 视频。',
   },
   {
     tag: '多模型容灾路由',
