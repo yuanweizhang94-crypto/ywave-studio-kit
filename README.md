@@ -26,7 +26,7 @@
 
 ---
 
-> **Global Creators & 16-Tool Hosted Canvas MCP (`studio.imzyw.com` · Live Audited Jan 2, 2027)**: For international teams (EN / RU, no +86 phone, `$5` Trial Card/Apple Pay + 0%-fee 5-chain USDT/USDC `+5%` bonus, never-expiring credits, business invoices available), use the browser **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, one-click CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl` export) or connect Claude Code / Cursor / Codex directly to our hosted **16-tool Streamable HTTP MCP Server**: `https://studio.imzyw.com/api/mcp`. Dedicated global single-model pricing sheets: **[Seedance 2.6 30s Flat ($1.48–$1.75)](https://studio.imzyw.com/models/seedance-2-6-30s-flat-rate)** · **[HappyWan 45s Flat ($1.38–$2.23)](https://studio.imzyw.com/models/happywan-45s-flat-rate)** · **[Kling 4.5 PAYG](https://studio.imzyw.com/models/kling-4-5-pay-as-you-go)** · **[MAGI 2.5 1080P ($1.24)](https://studio.imzyw.com/models/magi-2-5-1080p-flat-rate)**. Free browser tools (zero login): **[Same-Model Cost Calculator](https://studio.imzyw.com/tools/seedance-cost-calculator)** · **[Global AI Video Tools Hub](https://studio.imzyw.com/tools)** · **[2027 Pricing Benchmark](https://studio.imzyw.com/compare/seedance-2-6-pricing)**.
+> **Global Creators & 16-Tool Hosted Canvas MCP (`studio.imzyw.com` · Live Audited Jan 2, 2027)**: For international teams (EN / RU, no +86 phone, `$5` Trial Card/Apple Pay + 0%-fee 10-chain USDT/USDC `+5%` bonus: USDT TRC20/BEP20/Arbitrum/Polygon/Solana + USDC Base/Arbitrum/Polygon/Solana/BEP20, never-expiring credits, business invoices available), use the browser **[Infinite Canvas](https://studio.imzyw.com/canvas)** (19 node types, 30x parallel queue, one-click CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl` export) or connect Claude Code / Cursor / Codex directly to our hosted **16-tool Streamable HTTP MCP Server**: `https://studio.imzyw.com/api/mcp`. Dedicated global single-model pricing sheets: **[Seedance 2.6 30s Flat ($1.48–$1.75)](https://studio.imzyw.com/models/seedance-2-6-30s-flat-rate)** · **[HappyWan 45s Flat ($1.38–$2.23)](https://studio.imzyw.com/models/happywan-45s-flat-rate)** · **[Kling 4.5 PAYG](https://studio.imzyw.com/models/kling-4-5-pay-as-you-go)** · **[MAGI 2.5 1080P ($1.24)](https://studio.imzyw.com/models/magi-2-5-1080p-flat-rate)**. Free browser tools (zero login): **[Same-Model Cost Calculator](https://studio.imzyw.com/tools/seedance-cost-calculator)** · **[Global AI Video Tools Hub](https://studio.imzyw.com/tools)** · **[2027 Pricing Benchmark](https://studio.imzyw.com/compare/seedance-2-6-pricing)**.
 
 ---
 
@@ -201,7 +201,7 @@ For teams deploying on `YWAVE_REGION=global` (`https://studio.imzyw.com/`), here
 | **GenMagic (`genmagic.co`)** | `$0.246/s` (`$7.38/30s`) | `$0.099/s` (`$2.97/30s`) | `$221.40` | Metered PAYG · Fast interactive queue |
 | **PoYo (`poyo.ai`)** | `$0.253/s` (`$7.59/30s`) | `$0.102/s` (`$3.06/30s`) | `$227.70` | Metered prepaid · Fast interactive queue |
 | **WaveSpeedAI / fal.ai** | `$0.342–$0.505/s` (`$10.26–$15.15/30s`) | `$0.072–$0.203/s` (`$2.16–$6.09/30s`) | `$307.80–$454.50` | **fal.ai prepaid credits expire after 365 days** · Low-latency US cloud SLA |
-| **YWave Global Studio (`studio.imzyw.com`)** | **`$1.48–$1.75`** (`8.4 Cr` flat · `$0.049–$0.058/s`) | **`$0.99–$1.17`** (`5.6 Cr` flat · `$0.033–$0.039/s`, 480P `$0.67–$0.79`) | **`$44.50–$52.50`** Pro Flat (`$29.67` Flash Flat) | **`$5` Trial (`24 Cr` Card / `25 Cr` 5-chain USDT `+5%`) · Never expires · 100% auto-refund · Business invoices · 16-Tool Hosted MCP (`/api/mcp`)** |
+| **YWave Global Studio (`studio.imzyw.com`)** | **`$1.48–$1.75`** (`8.4 Cr` flat · `$0.049–$0.058/s`) | **`$0.99–$1.17`** (`5.6 Cr` flat · `$0.033–$0.039/s`, 480P `$0.67–$0.79`) | **`$44.50–$52.50`** Pro Flat (`$29.67` Flash Flat) | **`$5` Trial (`24 Cr` Card / `25 Cr` 10-chain USDT/USDC `+5%`) · Never expires · 100% auto-refund · Business invoices · 16-Tool Hosted MCP (`/api/mcp`)** |
 
 - **15-Second Break-Even Rule**: On YWave Global, `Seedance 2.6 Pro` breaks even internally at `8.4 / 0.58 = 14.48s` (`≥15s` → 30s Flat always wins; `≤14s` or reference videos → Per-Sec); against GenMagic/PoYo, flat-rate already saves past **`6–7s`**. For `Seedance 2.6 Flash`, `4–25s` shorts run cheaper and faster on `Flash Per-Sec` (`0.22 Cr/s`, `3.1m` avg), switching to `Flash Flat` at `26–30s`.
 - **Objective Latency Boundary**: YWave flat-rate pools use asynchronous batch queues (**`3–12m` avg**) and are **not suited for `<60s` real-time synchronous apps or US data-residency requirements** — for sub-minute sync UX or US cloud SLA, pick **`fal.ai`** or official cloud APIs.
@@ -238,9 +238,11 @@ npm test
 - [2027 AI 漫剧产线终极实测：稳定高速 30 秒一口价（Seedance 2.6 Flash ¥1.90 起）+ 无限画布一键导剪映草稿](https://gpt.imzyw.com/guides/ai-video-stable-fast-30s-flat-rate-infinite-canvas-jianying-2027.html)
 - [YWave AI 视频国内公开价目表与预算算账器（零月卡永不过期 · 支持企业开票）](https://ai.gptyw.pro/video.html)
 - [免费开源剪映 5.x/6.x & DaVinci Resolve 草稿生成 MCP（imzyw/jianying-capcut-draft-mcp）](https://github.com/imzyw/jianying-capcut-draft-mcp)
-- [YWave Global Studio 海外英文/俄语画布与 16 工具托管 MCP（$5 尝鲜 · 5 链 USDT `+5%`）](https://studio.imzyw.com/)
+- [YWave Global Studio 海外英文/俄语画布与 16 工具托管 MCP（$5 尝鲜 · 10 链 USDT/USDC `+5%`）](https://studio.imzyw.com/)
+- [ComfyUI 官方自定义节点（ComfyUI-YWave · 已上架 Comfy Registry）](https://github.com/yuanweizhang94-crypto/ComfyUI-YWave)
+- [n8n 自动化 AI 视频工作流模板（ywave-n8n-video-workflows）](https://github.com/yuanweizhang94-crypto/ywave-n8n-video-workflows)
 
 ## 协议与致谢
 
 本项目采用 [MIT License](./LICENSE) 开源。  
-英文定价对比与海外 MCP 工具另见兄弟仓库：[ywave-ai-video-mcp](https://github.com/yuanweizhang94-crypto/ywave-ai-video-mcp)。
+英文定价对比与海外 MCP 工具另见兄弟仓库：[ywave-ai-video-mcp](https://github.com/yuanweizhang94-crypto/ywave-ai-video-mcp)、[ComfyUI-YWave](https://github.com/yuanweizhang94-crypto/ComfyUI-YWave)、[ywave-n8n-video-workflows](https://github.com/yuanweizhang94-crypto/ywave-n8n-video-workflows)。
