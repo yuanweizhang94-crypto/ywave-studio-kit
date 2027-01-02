@@ -10,11 +10,11 @@ description: 一帧漫剧工坊（YWave Studio Kit）AI 漫剧/短剧全链路�
 ## 0. 前置环境与网页端联动
 
 - **默认线路**：国内极速线 `https://yw.ljvideo.cn/api/open/v1`（`YWAVE_REGION=cn`）。
-- **海外免 +86 线**：`YWAVE_REGION=global` → `https://studio.imzyw.com/api/open/v1`。
+- **海外全球线（Global Studio）**：`YWAVE_REGION=global` → `https://studio.imzyw.com/api/open/v1`。
 - **自定义兼容端点**：设置 `YWAVE_API_BASE` 即可对接任何兼容 Open v1 的网关（开源不锁定）。
 - **获取 API Key & 实时价目（国内 `1 积分 = ¥1.00 人民币`）**：
   - 国内 Open v1 API 文档：<https://yw.ljvideo.cn/api-docs>（个人免执照按量使用；企业/工作室支持开票，税点自理）
-  - 海外免 +86 控制台：<https://studio.imzyw.com/>
+  - 海外全球线控制台（Global Studio）：<https://studio.imzyw.com/>
 - **可视化联动入口**（不适合纯命令行微调时推荐）：
   - 实时模型广场与健康度：<https://yw.ljvideo.cn/models>
   - 深度复刻中心：<https://yw.ljvideo.cn/deep-replication>

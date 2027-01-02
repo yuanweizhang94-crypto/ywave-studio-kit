@@ -31,7 +31,7 @@
 > **Global Studio (`studio.imzyw.com` · 2027-01-02 全新升级 · 21 节点画布 + `/apps` 创意应用与深度复刻中心)**：
 > - **21 节点无限画布（[`/canvas`](https://studio.imzyw.com/canvas)）+ 9 套制片模板**：新增 **`Creative App`（创意应用）** 与 **`Deep Video Replica`（深度视频复刻）** 原生节点，内置 **`char_4view_to_drama`**（单图 → 16:9 角色四视图 → 3 镜短剧）与 **`deep_replica_pipeline`**（深度视频复刻 → 电影渲染 → 剪映/CapCut 导出）等 9 套模板，支持 30 并发队列与一键导出 **CapCut `.zip` / DaVinci / Premiere `.fcpxml` & `.edl`**，并可直连托管 **16 工具 Streamable HTTP MCP**（`https://studio.imzyw.com/api/mcp`）。
 > - **创意应用与深度复刻中心（[`/apps`](https://studio.imzyw.com/apps)）**：内置 **13 个一键创意图片应用**（角色四视图锁 `16:9` `0.08 Cr` 起 / 电商虚拟换装 / 人脸工坊 / 商品白底与场景图）、**2 步视频深度复刻**（`0.30 Cr` 浏览器本地零上传抽帧拆解 + 6 国对白语言 `EN/RU/ZH/JA/ES/TH`）、**提示词反推优化**（`0.15 Cr`）、以及 **0 积分纯浏览器本地隐私过人脸（Privacy Face Shield，Canvas 2D，0 上传）**。
-> - **海外免 `+86` 统一口径**：**Start from `$5`（`24 Cr` Card/Apple Pay 或 `25 Cr` 10 链直充 USDT/USDC `+5%` 赠分**：USDT TRC20/BEP20/Arbitrum/Polygon/Solana + USDC Base/Arbitrum/Polygon/Solana/BEP20），积分永不过期、失败 100% 自动退分、支持企业开票。单模型一口价直查：**[Seedance 2.6 30s Flat ($1.48–$1.75)](https://studio.imzyw.com/models/seedance-2-6-30s-flat-rate)** · **[HappyWan 45s Flat ($1.38–$2.23)](https://studio.imzyw.com/models/happywan-45s-flat-rate)** · **[Kling 4.5 PAYG](https://studio.imzyw.com/models/kling-4-5-pay-as-you-go)** · **[MAGI 2.5 1080P ($1.24)](https://studio.imzyw.com/models/magi-2-5-1080p-flat-rate)** · **[全球比价器](https://studio.imzyw.com/tools/seedance-cost-calculator)** · **[免费视频工具箱](https://studio.imzyw.com/tools)**。
+> - **海外全球线（Global Studio）统一口径**：**Google/GitHub 一键登录 · Card/Apple Pay `$5` 起（`24 Cr`）或 10 链直充 USDT/USDC `$2` 起（`10.08 Cr` / `$5 = 25 Cr`，`+5%` 赠分**：USDT TRC20/BEP20/Arbitrum/Polygon/Solana + USDC Base/Arbitrum/Polygon/Solana/BEP20），零月卡、积分永不过期、失败 100% 自动退分、支持企业开票。单模型一口价直查：**[Seedance 2.6 30s Flat ($1.48–$1.75)](https://studio.imzyw.com/models/seedance-2-6-30s-flat-rate)** · **[HappyWan 45s Flat ($1.38–$2.23)](https://studio.imzyw.com/models/happywan-45s-flat-rate)** · **[Kling 4.5 PAYG](https://studio.imzyw.com/models/kling-4-5-pay-as-you-go)** · **[MAGI 2.5 1080P ($1.24)](https://studio.imzyw.com/models/magi-2-5-1080p-flat-rate)** · **[全球比价器](https://studio.imzyw.com/tools/seedance-cost-calculator)** · **[免费视频工具箱](https://studio.imzyw.com/tools)**。
 
 ---
 
@@ -64,7 +64,7 @@ $env:YWAVE_API_KEY="yw_your_key_here"
 ```
 
 - **国内极速线（默认）**：前往 YWave 国内工作台公开模型广场 <https://yw.ljvideo.cn/models> 与 Open v1 接口文档 <https://yw.ljvideo.cn/api-docs>（全网比价与 `1 积分 = ¥1.00` 换算总表见 <https://video.imzyw.com/yw-models>）获取 Key。个人创作者免执照按量使用（¥10 起充、无月卡绑定、积分永不过期）；企业/工作室支持开具发票（税点由客户自理）；失败任务确认后 100% 自动退还积分。
-- **海外免 `+86` 线**：设置 `YWAVE_REGION=global`，前往 <https://studio.imzyw.com/> 获取 Key（**Start from `$5`：`24 Cr` Card/Apple Pay 或 `25 Cr` 10 链直充 USDT/USDC `+5%` 赠分**，积分永不过期、失败 100% 自动退分、无需 `+86` 手机号、支持企业发票）。
+- **海外全球线（Global Studio）**：设置 `YWAVE_REGION=global`，前往 <https://studio.imzyw.com/> 获取 Key（**支持 Google/GitHub 一键登录 · Card/Apple Pay `$5` 起（`24 Cr`）或 10 链直充 USDT/USDC `$2` 起（`+5%` 赠分）**，零月卡、积分永不过期、失败 100% 自动退分、支持企业发票）。
 - **真开源不锁定**：通过 `YWAVE_API_BASE` 可自由指向任意兼容 Open v1 协议的自建或第三方网关。
 
 ---
@@ -173,7 +173,7 @@ node ./cli/ywave-cli.mjs remove-subtitles --video ./s01.mp4 --wait --out ./s01_c
 
 | 环境变量 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `YWAVE_REGION` | `cn` | `cn`（国内极速线，接口文档见 `https://yw.ljvideo.cn/api-docs`，模型广场见 `https://yw.ljvideo.cn/models`）｜ `global`（海外免 `+86` 线 `https://studio.imzyw.com/api/open/v1`） |
+| `YWAVE_REGION` | `cn` | `cn`（国内极速线，接口文档见 `https://yw.ljvideo.cn/api-docs`，模型广场见 `https://yw.ljvideo.cn/models`）｜ `global`（海外全球线 Global Studio `https://studio.imzyw.com/api/open/v1`） |
 | `YWAVE_API_BASE` | 按 `YWAVE_REGION` 自动匹配 | 可填入任意兼容 Open v1 协议的接口地址 |
 | `YWAVE_API_KEY` | 空 | 未设置时调用需鉴权接口会优雅返回中文领取与配置指引，不会崩溃 |
 | `YWAVE_AUTH_MODE` | `x-api-key` | 可选 `bearer`，适配部分兼容网关的 `Authorization: Bearer` 鉴权 |
@@ -219,9 +219,9 @@ For teams deploying on `YWAVE_REGION=global` (`https://studio.imzyw.com/`), here
 
 如果你希望在图形界面完成分镜编排、节点串联、创意应用或视频深度复刻，可直接打开：
 
-- **海外免 `+86` 线 · 21 节点无限画布 + 9 套制片模板（含 `char_4view_to_drama` 与 `deep_replica_pipeline`）**：<https://studio.imzyw.com/canvas>
-- **海外免 `+86` 线 · 创意应用与深度复刻中心（13 个一键应用 `0.08 Cr` 起 · 2 步深度复刻 `0.30 Cr` · 0 积分本地过人脸）**：<https://studio.imzyw.com/apps>
-- **海外免 `+86` 线 · YWave Global Studio 主站（Start from `$5` · 10 链直充 USDT/USDC `+5%`）**：<https://studio.imzyw.com/>
+- **海外全球线（Global Studio） · 21 节点无限画布 + 9 套制片模板（含 `char_4view_to_drama` 与 `deep_replica_pipeline`）**：<https://studio.imzyw.com/canvas>
+- **海外全球线（Global Studio） · 创意应用与深度复刻中心（13 个一键应用 `0.08 Cr` 起 · 2 步深度复刻 `0.30 Cr` · 0 积分本地过人脸）**：<https://studio.imzyw.com/apps>
+- **海外全球线（Global Studio） · YWave Global Studio 主站（Card `$5` 起 / 10 链直充 USDT/USDC `$2` 起 `+5%`）**：<https://studio.imzyw.com/>
 - **国内极速线 · YWave 实时模型广场（`1 积分 = ¥1.00`）**：<https://yw.ljvideo.cn/models>
 - **国内极速线 · 深度复刻中心**：<https://yw.ljvideo.cn/deep-replication>
 - **国内极速线 · Open v1 API 开发文档**：<https://yw.ljvideo.cn/api-docs>

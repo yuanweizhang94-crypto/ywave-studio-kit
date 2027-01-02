@@ -19,7 +19,7 @@ export const ENDPOINTS = {
   },
   global: {
     id: 'global',
-    label: '海外免 +86 线（YWave Global）',
+    label: '海外全球线（Global Studio）',
     baseUrl: 'https://studio.imzyw.com/api/open/v1',
     links: {
       apiKey: 'https://studio.imzyw.com/api',

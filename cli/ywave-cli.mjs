@@ -65,7 +65,7 @@ function printHelp() {
 
 环境变量:
   YWAVE_API_KEY       账户 API Key（国内文档: https://yw.ljvideo.cn/api-docs ｜ 海外: https://studio.imzyw.com/）
-  YWAVE_REGION        cn（默认，国内极速线）| global（海外免 +86 线）
+  YWAVE_REGION        cn（默认，国内极速线）| global（海外全球线 / Global Studio）
   YWAVE_API_BASE      自定义任意兼容 Open v1 端点
 
 命令:

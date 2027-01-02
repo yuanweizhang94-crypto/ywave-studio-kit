@@ -4,7 +4,7 @@
  *
  * 默认线路：
  *   国内极速线 (YWAVE_REGION=cn):     https://yw.ljvideo.cn/api/open/v1
- *   海外免 +86 线 (YWAVE_REGION=global): https://studio.imzyw.com/api/open/v1
+ *   海外全球线 (YWAVE_REGION=global): https://studio.imzyw.com/api/open/v1
  *   自定义端点: YWAVE_API_BASE=https://your-gateway.example/api/open/v1
  */
 import crypto from "node:crypto";
@@ -189,7 +189,7 @@ export function buildMissingKeyResult(config, action = "调用此接口") {
     envVar: "YWAVE_API_KEY",
     message:
       config.region === "global"
-        ? `未检测到 YWAVE_API_KEY，无法${action}。请前往 ${config.getKeyUrl}（免 +86 手机号，支持银行卡/Apple Pay/USDT）获取 API Key 后配置环境变量：${unixCmd}`
+        ? `未检测到 YWAVE_API_KEY，无法${action}。请前往 ${config.getKeyUrl}（Global Studio，支持 Google/GitHub 一键登录、10 链 USDT/USDC $2 起 +5% 或银行卡/Apple Pay $5 起）获取 API Key 后配置环境变量：${unixCmd}`
         : `未检测到 YWAVE_API_KEY，无法${action}。请前往 ${config.getKeyUrl} 获取 API Key（个人免执照按量使用；企业/工作室支持开票，税点自理），然后执行：${unixCmd}`,
     setupCommands: {
       macos_linux: unixCmd,

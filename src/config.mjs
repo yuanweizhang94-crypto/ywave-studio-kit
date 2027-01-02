@@ -22,7 +22,7 @@ export const REGIONS = {
   },
   global: {
     id: "global",
-    label: "海外免 +86 线 (studio.imzyw.com)",
+    label: "海外全球线 (Global Studio · studio.imzyw.com)",
     apiBase: "https://studio.imzyw.com/api/open/v1",
     publicCatalogUrl: "https://studio.imzyw.com/api/public/models",
     publicHealthUrl: null,

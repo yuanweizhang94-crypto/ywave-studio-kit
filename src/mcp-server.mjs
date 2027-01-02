@@ -19,7 +19,7 @@ export const TOOLS = [
     inputSchema: {
       type: "object",
       properties: {
-        region: { type: "string", enum: ["cn", "global"], description: "可选：cn（国内极速线，默认）或 global（海外免 +86 线）。" },
+        region: { type: "string", enum: ["cn", "global"], description: "可选：cn（国内极速线，默认）或 global（海外全球线 / Global Studio）。" },
       },
     },
   },
@@ -479,7 +479,7 @@ export function startServer() {
             capabilities: { tools: {} },
             serverInfo: { name: KIT_NAME, version: KIT_VERSION },
             instructions:
-              "一帧漫剧工坊（YWave Studio Kit）MCP 服务：默认直连国内极速线 https://yw.ljvideo.cn/api/open/v1（YWAVE_REGION=global 切海外免 +86 线 https://studio.imzyw.com/api/open/v1，也支持自定义 YWAVE_API_BASE）。建议工作流：ywave_plan_drama_budget → ywave_list_models → ywave_generate_image（锁脸分镜）→ ywave_generate_video（480P 试镜 → 720P/1080P 精修）→ ywave_generate_audio / ywave_enhance_video / ywave_remove_subtitles。",
+              "一帧漫剧工坊（YWave Studio Kit）MCP 服务：默认直连国内极速线 https://yw.ljvideo.cn/api/open/v1（YWAVE_REGION=global 切海外全球线 Global Studio https://studio.imzyw.com/api/open/v1，也支持自定义 YWAVE_API_BASE）。建议工作流：ywave_plan_drama_budget → ywave_list_models → ywave_generate_image（锁脸分镜）→ ywave_generate_video（480P 试镜 → 720P/1080P 精修）→ ywave_generate_audio / ywave_enhance_video / ywave_remove_subtitles。",
           });
           return;
         }
